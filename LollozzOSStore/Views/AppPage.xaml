@@ -429,7 +429,7 @@
                                 VerticalAlignment="Center"
                                 Canvas.ZIndex="10"
                                 Click="LeftArrowButton_Click"
-                                CornerRadius="26"
+                                CornerRadius="20"
                                 Style="{StaticResource ScreenshotNavBtnStyle}">
                                 <FontIcon
                                     Margin="0,0,1,0"
@@ -495,7 +495,7 @@
                                 VerticalAlignment="Center"
                                 Canvas.ZIndex="10"
                                 Click="RightArrowButton_Click"
-                                CornerRadius="26"
+                                CornerRadius="20"
                                 Style="{StaticResource ScreenshotNavBtnStyle}">
                                 <FontIcon
                                     Margin="1,0,0,0"

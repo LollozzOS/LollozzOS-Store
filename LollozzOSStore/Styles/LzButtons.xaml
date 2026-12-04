@@ -111,7 +111,8 @@
         <Setter Property="BorderBrush" Value="#FF2E2640" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="#FFECE8F5" />
-        <Setter Property="CornerRadius" Value="21" />
+        <!--  raggio = metà dell'altezza minima: se il raggio supera metà dell'altezza, WinUI disegna le punte  -->
+        <Setter Property="CornerRadius" Value="20" />
         <Setter Property="Padding" Value="20,0" />
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="FontSize" Value="14" />
