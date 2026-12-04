@@ -119,6 +119,26 @@ public sealed partial class HomePage : Page, IViewModelPage<HomeViewModel>
         Utils.HandlePointerExited(sender, e, ref _spring, _compositor);
     }
 
+    // (1.3.3) rotella verticale sopra le righe di app: scorre la pagina in giù/su (non le app a destra).
+    // Scorrimento orizzontale della riga: Maiusc + rotella, rotella orizzontale/touchpad o barra della riga.
+    private void Row_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
+    {
+        try
+        {
+            var pt = e.GetCurrentPoint(Scroller);
+            if (pt.Properties.IsHorizontalMouseWheel)
+                return;
+            if ((e.KeyModifiers & Windows.System.VirtualKeyModifiers.Shift) != 0)
+                return;
+            e.Handled = true;
+            var delta = pt.Properties.MouseWheelDelta;
+            Scroller.ChangeView(null, Math.Max(0, Scroller.VerticalOffset - delta * 1.2), null, false);
+        }
+        catch
+        {
+        }
+    }
+
     private void Hero_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
         LzHover.Enter(sender);

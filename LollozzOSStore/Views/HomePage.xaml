@@ -92,7 +92,7 @@
 
         <!--  Banner in evidenza  -->
         <DataTemplate x:Key="LzHeroTemplate" x:DataType="model:Card">
-            <Grid CornerRadius="22" Tag="{x:Bind}">
+            <Grid CornerRadius="22" Tag="{x:Bind}" Background="Transparent" PointerWheelChanged="Row_PointerWheelChanged">
                 <Image Opacity="0.8" Stretch="UniformToFill">
                     <Image.Source>
                         <BitmapImage DecodePixelWidth="5" UriSource="{x:Bind Image.Url, Converter={StaticResource StringToUriConverter}}" />
@@ -212,15 +212,17 @@
                     <HyperlinkButton x:Uid="Home_SeeAll" HorizontalAlignment="Right" Click="Chip_Click" Tag="0:0" />
                 </Grid>
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
-                    <ItemsRepeater
-                        Margin="0,6,0,14"
-                        ElementPrepared="Repeater_ElementPrepared"
-                        ItemTemplate="{StaticResource LzCardTemplate}"
-                        ItemsSource="{x:Bind ViewModel.TopFreeApps}">
-                        <ItemsRepeater.Layout>
-                            <StackLayout Orientation="Horizontal" Spacing="16" />
-                        </ItemsRepeater.Layout>
-                    </ItemsRepeater>
+                    <!--  (1.3.3) la rotella scorre la pagina, non la riga  -->
+                    <Grid Padding="0,6,0,14" Background="Transparent" PointerWheelChanged="Row_PointerWheelChanged">
+                        <ItemsRepeater
+                            ElementPrepared="Repeater_ElementPrepared"
+                            ItemTemplate="{StaticResource LzCardTemplate}"
+                            ItemsSource="{x:Bind ViewModel.TopFreeApps}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Orientation="Horizontal" Spacing="16" />
+                            </ItemsRepeater.Layout>
+                        </ItemsRepeater>
+                    </Grid>
                 </ScrollViewer>
 
                 <!--  Riga 2  -->
@@ -229,15 +231,17 @@
                     <HyperlinkButton x:Uid="Home_SeeAll" HorizontalAlignment="Right" Click="Chip_Click" Tag="1:0" />
                 </Grid>
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
-                    <ItemsRepeater
-                        Margin="0,6,0,14"
-                        ElementPrepared="Repeater_ElementPrepared"
-                        ItemTemplate="{StaticResource LzCardTemplate}"
-                        ItemsSource="{x:Bind ViewModel.TopGames}">
-                        <ItemsRepeater.Layout>
-                            <StackLayout Orientation="Horizontal" Spacing="16" />
-                        </ItemsRepeater.Layout>
-                    </ItemsRepeater>
+                    <!--  (1.3.3) la rotella scorre la pagina, non la riga  -->
+                    <Grid Padding="0,6,0,14" Background="Transparent" PointerWheelChanged="Row_PointerWheelChanged">
+                        <ItemsRepeater
+                            ElementPrepared="Repeater_ElementPrepared"
+                            ItemTemplate="{StaticResource LzCardTemplate}"
+                            ItemsSource="{x:Bind ViewModel.TopGames}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Orientation="Horizontal" Spacing="16" />
+                            </ItemsRepeater.Layout>
+                        </ItemsRepeater>
+                    </Grid>
                 </ScrollViewer>
 
                 <!--  Riga 3  -->
@@ -246,15 +250,17 @@
                     <HyperlinkButton x:Uid="Home_SeeAll" HorizontalAlignment="Right" Click="Chip_Click" Tag="0:2" />
                 </Grid>
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
-                    <ItemsRepeater
-                        Margin="0,6,0,14"
-                        ElementPrepared="Repeater_ElementPrepared"
-                        ItemTemplate="{StaticResource LzCardTemplate}"
-                        ItemsSource="{x:Bind ViewModel.Trending}">
-                        <ItemsRepeater.Layout>
-                            <StackLayout Orientation="Horizontal" Spacing="16" />
-                        </ItemsRepeater.Layout>
-                    </ItemsRepeater>
+                    <!--  (1.3.3) la rotella scorre la pagina, non la riga  -->
+                    <Grid Padding="0,6,0,14" Background="Transparent" PointerWheelChanged="Row_PointerWheelChanged">
+                        <ItemsRepeater
+                            ElementPrepared="Repeater_ElementPrepared"
+                            ItemTemplate="{StaticResource LzCardTemplate}"
+                            ItemsSource="{x:Bind ViewModel.Trending}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Orientation="Horizontal" Spacing="16" />
+                            </ItemsRepeater.Layout>
+                        </ItemsRepeater>
+                    </Grid>
                 </ScrollViewer>
             </StackPanel>
         </ScrollViewer>
