@@ -22,8 +22,8 @@
         <DataTemplate x:Key="LzCardTemplate" x:DataType="model:Card">
             <Grid
                 Width="176"
-                Height="222"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                Height="204"
+                Background="#FF15131B"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="16"
@@ -131,6 +131,7 @@
                 </Border>
                 <StackPanel
                     Margin="34,0,0,30"
+                    HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
                     Spacing="4">
                     <TextBlock
@@ -140,6 +141,7 @@
                         Foreground="#FFD7C4FF" />
                     <TextBlock
                         MaxWidth="560"
+                        HorizontalAlignment="Left"
                         FontSize="38"
                         FontWeight="Bold"
                         Text="{x:Bind Title}"

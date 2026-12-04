@@ -21,7 +21,7 @@
         ItemsJustification="SpaceEvenly"
         ItemsStretch="Fill"
         MinColumnSpacing="17"
-        MinItemHeight="232"
+        MinItemHeight="212"
         MinItemWidth="176"
         MinRowSpacing="20"
       />
@@ -41,7 +41,7 @@
           <Grid
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
-            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            Background="#FF15131B"
             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="1"
             CornerRadius="16"
