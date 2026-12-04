@@ -209,6 +209,7 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
     private void LoadProduct(ProductData productInfo)
     {
         _currentProductInfo = productInfo;
+        RefreshFavoriteIcon();
 
         AppData.SetValues(
             productInfo.ProductId,
@@ -677,6 +678,8 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
             return;
 
         var ok = await WebAppHelper.CreateWebAppAsync(title, url, _currentProductInfo?.Logo?.Url ?? item.LogoUrl);
+        if (ok)
+            HistoryService.Add(item.ProductId, title, "AppWeb", url);
         var done = new ContentDialog
         {
             Title = ok ? "WebApp_DoneTitle".GetLocalized() : "Install_Dialog_Title".GetLocalized(),
@@ -1105,6 +1108,41 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
         var item = DownloadManagerService.Instance.GetDownload(_currentProductInfo.ProductId);
         if (item != null)
             item.InstallDependenciesSeparately = InstallDependenciesSeparatelyToggle.IsChecked;
+    }
+
+    // (LollozzOS) cuore Preferiti
+    private void RefreshFavoriteIcon()
+    {
+        if (_currentProductInfo == null)
+            return;
+        var on = FavoritesService.Contains(_currentProductInfo.ProductId);
+        FavoriteIcon.Glyph = on ? "\uEB52" : "\uEB51";
+        ToolTipService.SetToolTip(FavoriteButton, (on ? "Fav_Remove" : "Fav_Add").GetLocalized());
+    }
+
+    private void FavoriteButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentProductInfo == null)
+            return;
+        var p = _currentProductInfo;
+        FavoritesService.Toggle(new FavoriteEntry
+        {
+            ProductId = p.ProductId,
+            Title = p.Title,
+            ImageUrl = p.Logo?.Url,
+            InstallerType = (int)p.InstallerType,
+            Rating = p.Rating > 0 ? p.Rating : null,
+        });
+        RefreshFavoriteIcon();
+        LzAnimations.Pop(FavoriteIcon);
+    }
+
+    // (LollozzOS) Scarica per un altro PC
+    private async void ExportButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentProductInfo == null || XamlRoot == null)
+            return;
+        await ExportHelper.RunAsync(_currentProductInfo, XamlRoot, _localeService.Market, _localeService.Language);
     }
 
     private void MoreOptionsFlyout_Opening(object? sender, object e)

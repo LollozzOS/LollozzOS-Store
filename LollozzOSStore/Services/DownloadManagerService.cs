@@ -681,6 +681,15 @@ public class DownloadManagerService
                     {
                         DownloadedProductIds.Add(productId);
                     }
+                    // (LollozzOS) cronologia
+                    if (previousStatus != DownloadStatus.Completed)
+                    {
+                        var kind = item.IsFromUpdateFlow ? "Aggiornata"
+                            : item.WasDownloadOnly ? "Scaricata"
+                            : item.InstallerType == StoreListings.Library.InstallerType.Unpackaged ? "Installer"
+                            : "Installata";
+                        HistoryService.Add(productId, item.Title, kind, item.StoreVersion);
+                    }
                 }
                 else if (status is DownloadStatus.Cancelled or DownloadStatus.Failed)
                 {

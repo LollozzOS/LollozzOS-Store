@@ -660,7 +660,7 @@ public sealed partial class AppUpdatePromptService
     }
 
     // (LollozzOS) finestra piena e scura (niente trasparenza sbiadita), pulsante principale viola
-    private static void ApplyLzDialogStyle(ContentDialog dialog)
+    internal static void ApplyLzDialogStyle(ContentDialog dialog)
     {
         dialog.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x12, 0x10, 0x18));
         dialog.BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x3A, 0x2A, 0x5C));
@@ -690,13 +690,28 @@ public sealed partial class AppUpdatePromptService
     // (LollozzOS) intestazione del pop-up di aggiornamento: icona + sfumatura viola
     private static UIElement BuildUpdateHeader(string latest, string? current)
     {
-        var icon = new Microsoft.UI.Xaml.Controls.Image
+        // (LollozzOS) icona nitida: PNG 256 px su riquadro scuro (prima era l'.ico sulla sfumatura, sbiadito)
+        var iconImage = new Microsoft.UI.Xaml.Controls.Image
         {
-            Width = 56,
-            Height = 56,
+            Width = 48,
+            Height = 48,
+            Stretch = Microsoft.UI.Xaml.Media.Stretch.Uniform,
             Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(
-                new Uri(Path.Combine(AppContext.BaseDirectory, "Assets", "LollozzOSStore.ico"))
-            ),
+                new Uri(Path.Combine(AppContext.BaseDirectory, "Assets", "LollozzOSStore.png"))
+            )
+            {
+                DecodePixelWidth = 96,
+            },
+        };
+        var icon = new Border
+        {
+            Width = 64,
+            Height = 64,
+            CornerRadius = new CornerRadius(16),
+            Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x12, 0x10, 0x18)),
+            BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)),
+            BorderThickness = new Thickness(1),
+            Child = iconImage,
         };
         var title = new TextBlock
         {

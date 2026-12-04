@@ -123,6 +123,12 @@ public partial class App : Application
                     services.AddSingleton<HomeViewModel>();
                     services.AddTransient<LibraryPage>();
                     services.AddTransient<LibraryViewModel>();
+                    services.AddTransient<FavoritesPage>();
+                    services.AddTransient<FavoritesViewModel>();
+                    services.AddTransient<GamingPage>();
+                    services.AddSingleton<GamingViewModel>();
+                    services.AddTransient<CategoriesPage>();
+                    services.AddTransient<CategoriesViewModel>();
                     services.AddTransient<MainPage>();
                     services.AddSingleton<MainViewModel>();
                     services.AddTransient<SearchPage>();
@@ -253,6 +259,11 @@ public partial class App : Application
         );
 
         await App.GetService<IActivationService>().ActivateAsync(args);
+
+        // (LollozzOS) avviato da un link dello Store: apre subito la pagina dell'app
+        var linkId = StoreLinkHelper.FromCommandLine();
+        if (linkId != null)
+            StoreLinkHelper.OpenProduct(linkId);
     }
 
     private void LogStartupDetails()

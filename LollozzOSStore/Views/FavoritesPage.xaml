@@ -1,0 +1,134 @@
+<Page
+    x:Class="LollozzOSStore.Views.FavoritesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helper="using:LollozzOSStore.Helpers"
+    xmlns:vm="using:LollozzOSStore.ViewModels">
+    <Page.Resources>
+        <helper:StringToUriConverter x:Key="StringToUriConverter" />
+    </Page.Resources>
+    <Grid Padding="34,24,34,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Spacing="14">
+            <TextBlock x:Uid="Fav_Header" FontSize="28" FontWeight="SemiBold" />
+            <TextBlock
+                x:Name="CountText"
+                Margin="0,0,0,4"
+                VerticalAlignment="Bottom"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" Margin="0,18,0,0">
+            <ItemsRepeater ElementPrepared="Repeater_ElementPrepared" ItemsSource="{x:Bind ViewModel.Items}">
+                <ItemsRepeater.Layout>
+                    <UniformGridLayout
+                        MinColumnSpacing="16"
+                        MinItemHeight="204"
+                        MinItemWidth="176"
+                        MinRowSpacing="16" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FavoriteCard">
+                        <Grid
+                            Width="176"
+                            Height="204"
+                            Background="#FF15131B"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="16"
+                            PointerEntered="Card_PointerEntered"
+                            PointerExited="Card_PointerExited"
+                            Tag="{x:Bind}"
+                            Tapped="Card_Tapped">
+                            <Image
+                                Height="130"
+                                VerticalAlignment="Top"
+                                Opacity="0.55"
+                                Stretch="UniformToFill">
+                                <Image.Source>
+                                    <BitmapImage DecodePixelWidth="6" UriSource="{x:Bind ImageUrl, Converter={StaticResource StringToUriConverter}}" />
+                                </Image.Source>
+                            </Image>
+                            <Rectangle Height="130" VerticalAlignment="Top">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0" Color="#00000000" />
+                                        <GradientStop Offset="1" Color="#FF15131B" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <StackPanel Padding="14">
+                                <Border
+                                    Width="68"
+                                    Height="68"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="16">
+                                    <Image Stretch="UniformToFill">
+                                        <Image.Source>
+                                            <BitmapImage DecodePixelWidth="136" UriSource="{x:Bind ImageUrl, Converter={StaticResource StringToUriConverter}}" />
+                                        </Image.Source>
+                                    </Image>
+                                </Border>
+                                <TextBlock
+                                    Height="40"
+                                    Margin="0,14,0,0"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    MaxLines="2"
+                                    Text="{x:Bind Title}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="Wrap" />
+                                <StackPanel
+                                    Margin="0,10,0,0"
+                                    Orientation="Horizontal"
+                                    Spacing="4"
+                                    Visibility="{x:Bind RatingVisibility}">
+                                    <TextBlock FontSize="12" Foreground="#FFFFC857" Text="★" />
+                                    <TextBlock FontSize="12" Text="{x:Bind RatingText}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <Button
+                                Width="34"
+                                Height="34"
+                                Margin="0,10,10,0"
+                                Padding="0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Background="#66000000"
+                                BorderThickness="0"
+                                Click="Heart_Click"
+                                CornerRadius="17"
+                                Tag="{x:Bind ProductId}"
+                                Tapped="Heart_Tapped">
+                                <FontIcon
+                                    FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                    FontSize="15"
+                                    Foreground="#FFFF5A8A"
+                                    Glyph="&#xEB52;" />
+                            </Button>
+                            <Rectangle x:Name="LzHoverGlow" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="15" RadiusY="15" />
+                            <Border x:Name="LzHoverRing" BorderBrush="{StaticResource LzHoverRingBrush}" BorderThickness="2" CornerRadius="15" IsHitTestVisible="False" Opacity="0" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </ScrollViewer>
+        <StackPanel
+            x:Name="EmptyPanel"
+            Grid.Row="1"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Spacing="10"
+            Visibility="Collapsed">
+            <FontIcon
+                FontFamily="{StaticResource SymbolThemeFontFamily}"
+                FontSize="44"
+                Foreground="#FF965AFF"
+                Glyph="&#xEB51;" />
+            <TextBlock x:Uid="Fav_Empty" HorizontalAlignment="Center" FontSize="15" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" />
+        </StackPanel>
+        <ProgressRing x:Name="Ring" Grid.Row="1" Width="44" Height="44" IsActive="False" />
+    </Grid>
+</Page>

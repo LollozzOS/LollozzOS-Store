@@ -170,6 +170,24 @@ public partial class UpdatesViewModel : ObservableObject
         OnPropertyChanged(nameof(ButtonEnabled));
     }
 
+    // (LollozzOS) controllo all'avvio (badge sul menu) e "Aggiorna tutto" dalla Raccolta
+    public async Task CheckAtStartupAsync()
+    {
+        DispatcherQueue ??= Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        if (IsChecking || IsUpdating)
+            return;
+        await CheckForUpdatesAsync();
+    }
+
+    public async Task UpdateAllAsync()
+    {
+        DispatcherQueue ??= Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        foreach (var item in AvailableUpdates.Where(x => !x.IsProgressVisible))
+            item.IsSelected = true;
+        RecalculateSelectedCount();
+        await UpdateSelectedAsync();
+    }
+
     [RelayCommand]
     private async Task CheckForUpdatesOrUpdate()
     {

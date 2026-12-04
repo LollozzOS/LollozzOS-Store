@@ -92,10 +92,28 @@ public static partial class Program
     {
         if (App.MainWindow is not null)
         {
+            // (LollozzOS) link "ms-windows-store:" / apps.microsoft.com arrivati a Store già aperto
+            string? productId = null;
+            try
+            {
+                var raw = e.Data switch
+                {
+                    Windows.ApplicationModel.Activation.IProtocolActivatedEventArgs p => p.Uri?.OriginalString,
+                    Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs l => l.Arguments,
+                    _ => null,
+                };
+                productId = LollozzOSStore.Helpers.StoreLinkHelper.TryGetProductId(raw);
+            }
+            catch
+            {
+            }
+
             _ = App.MainWindow.DispatcherQueue.TryEnqueue(() =>
             {
                 WindowExtensions.Restore(App.MainWindow);
                 WindowExtensions.SetForegroundWindow(App.MainWindow);
+                if (productId != null)
+                    LollozzOSStore.Helpers.StoreLinkHelper.OpenProduct(productId);
             });
         }
     }

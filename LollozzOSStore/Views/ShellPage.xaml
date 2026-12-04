@@ -414,6 +414,18 @@
                         <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE7FC;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem x:Uid="Shell_Categories" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.CategoriesViewModel"
+                                    PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8FD;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Shell_Gaming" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.GamingViewModel"
+                                    PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE945;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem x:Uid="Shell_Advanced_Search" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.Advanced_SearchViewModel"
                                     PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
                     <NavigationViewItem.Icon>
@@ -428,13 +440,19 @@
                 </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Uid="Shell_Favorites" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.FavoritesViewModel"
+                                    PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xEB51;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem x:Uid="Shell_Library" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.LibraryViewModel"
                                     PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
                     <NavigationViewItem.Icon>
                         <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8F1;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem x:Uid="Shell_Updates" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.UpdatesViewModel"
+                <NavigationViewItem x:Name="UpdatesNavItem" x:Uid="Shell_Updates" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.UpdatesViewModel"
                                     PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Sync" />

@@ -17,6 +17,9 @@ public class PageService : IPageService
     {
         Configure<HomeViewModel, HomePage>();
         Configure<LibraryViewModel, LibraryPage>();
+        Configure<FavoritesViewModel, FavoritesPage>();
+        Configure<GamingViewModel, GamingPage>();
+        Configure<CategoriesViewModel, CategoriesPage>();
         Configure<MainViewModel, MainPage>();
         Configure<AppViewModel, AppPage>();
         Configure<BundlesViewModel, BundlesPage>();

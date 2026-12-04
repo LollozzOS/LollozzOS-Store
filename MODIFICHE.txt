@@ -10,3 +10,12 @@ Modifiche apportate da LollozzOS rispetto all'originale:
 - indirizzo degli aggiornamenti automatici (repository LollozzOS/LollozzOS-Store);
 - link nella pagina Impostazioni;
 - procedura di compilazione (solo x64, senza firma).
+
+1.3 (LollozzOS)
+- Schede con bordo e alone viola che pulsano al passaggio del mouse.
+- Nuove pagine: Categorie, Gaming LollozzOS (con "Installa tutto"), Preferiti.
+- Raccolta: Disinstalla, aggiornamenti disponibili, Aggiorna tutto, Cronologia.
+- Numero di aggiornamenti accanto ad "Aggiornamenti" (controllo all'avvio).
+- "Scarica per un altro PC": pacchetto + dipendenze + INSTALLA.cmd.
+- Gestore dei link ms-windows-store: e apps.microsoft.com.
+- Setup installabile (Inno Setup) in Programmi, collegamenti nella cartella LollozzOS e nel menu Start.

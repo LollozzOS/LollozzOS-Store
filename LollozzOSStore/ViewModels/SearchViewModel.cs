@@ -9,6 +9,8 @@ namespace LollozzOSStore.ViewModels;
 public partial class SearchViewModel : ObservableRecipient, ICardViewModel
 {
     public string Query = "";
+    // (LollozzOS) etichetta mostrata quando la ricerca arriva da Categorie
+    public string? CategoryLabel;
     public int F1Index = 0;
     public int F2Index = 0;
     public MediaTypeSearch MediaType = MediaTypeSearch.All;
@@ -28,6 +30,10 @@ public partial class SearchViewModel : ObservableRecipient, ICardViewModel
     {
         get
         {
+            if (!string.IsNullOrEmpty(CategoryLabel))
+            {
+                return CategoryLabel;
+            }
             if (!string.IsNullOrEmpty(Query))
             {
                 return $"\"{Query}\"";

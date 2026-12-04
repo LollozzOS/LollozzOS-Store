@@ -6,31 +6,100 @@
     <Grid Padding="34,24,34,24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <StackPanel Spacing="4">
-            <TextBlock x:Uid="Library_Header" FontSize="28" FontWeight="SemiBold" />
-            <TextBlock x:Name="CountText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-        </StackPanel>
-        <ScrollViewer Grid.Row="1" Margin="0,18,0,0">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Uid="Library_Header" VerticalAlignment="Center" FontSize="28" FontWeight="SemiBold" />
+            <Border
+                Grid.Column="1"
+                Margin="18,0,0,0"
+                Padding="4"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Background="#FF15131B"
+                BorderBrush="#FF2A2338"
+                BorderThickness="1"
+                CornerRadius="20">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button
+                        x:Name="InstalledTab"
+                        x:Uid="Library_TabInstalled"
+                        Padding="18,6"
+                        BorderThickness="0"
+                        Click="InstalledTab_Click"
+                        CornerRadius="16" />
+                    <Button
+                        x:Name="HistoryTab"
+                        x:Uid="Library_TabHistory"
+                        Padding="18,6"
+                        BorderThickness="0"
+                        Click="HistoryTab_Click"
+                        CornerRadius="16" />
+                </StackPanel>
+            </Border>
+            <Button
+                x:Name="UpdateAllButton"
+                Grid.Column="2"
+                Height="40"
+                Padding="20,0"
+                VerticalAlignment="Center"
+                Background="{ThemeResource LzInstallBrush}"
+                Click="UpdateAll_Click"
+                CornerRadius="20"
+                Foreground="White"
+                Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="14" Glyph="&#xE895;" />
+                    <TextBlock x:Name="UpdateAllText" FontWeight="SemiBold" />
+                </StackPanel>
+            </Button>
+            <Button
+                x:Name="ClearHistoryButton"
+                x:Uid="Library_ClearHistory"
+                Grid.Column="2"
+                Height="40"
+                Padding="20,0"
+                VerticalAlignment="Center"
+                Background="#FF1D1928"
+                BorderBrush="#FF3A2A5C"
+                Click="ClearHistory_Click"
+                CornerRadius="20"
+                Visibility="Collapsed" />
+        </Grid>
+        <TextBlock
+            x:Name="CountText"
+            Grid.Row="1"
+            Margin="0,8,0,0"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+        <!--  Installate  -->
+        <ScrollViewer x:Name="InstalledView" Grid.Row="2" Margin="0,14,0,0">
             <ItemsRepeater x:Name="List" ElementPrepared="List_ElementPrepared" ItemsSource="{x:Bind ViewModel.Items}">
                 <ItemsRepeater.Layout>
                     <UniformGridLayout
                         ItemsStretch="Fill"
                         MinColumnSpacing="14"
                         MinItemHeight="88"
-                        MinItemWidth="340"
+                        MinItemWidth="460"
                         MinRowSpacing="14" />
                 </ItemsRepeater.Layout>
                 <ItemsRepeater.ItemTemplate>
                     <DataTemplate x:DataType="vm:LibraryItem">
                         <Grid
                             Padding="14"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            Background="#FF15131B"
                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                             BorderThickness="1"
                             ColumnSpacing="14"
-                            CornerRadius="14">
+                            CornerRadius="14"
+                            PointerEntered="Row_PointerEntered"
+                            PointerExited="Row_PointerExited">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
@@ -46,23 +115,75 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                                 <TextBlock FontSize="15" FontWeight="SemiBold" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
                                 <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind Publisher}" TextTrimming="CharacterEllipsis" />
-                                <TextBlock FontSize="12" Foreground="#FFA68CFF" Text="{x:Bind Version}" />
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock FontSize="12" Foreground="#FFA68CFF" Text="{x:Bind Version}" />
+                                    <TextBlock FontSize="12" Foreground="#FF6EE7A8" Text="{x:Bind UpdateText}" Visibility="{x:Bind UpdateVisibility}" />
+                                </StackPanel>
                             </StackPanel>
-                            <Button
-                                x:Uid="Library_Open"
-                                Grid.Column="2"
-                                Padding="20,7"
-                                VerticalAlignment="Center"
-                                Background="{ThemeResource LzInstallBrush}"
-                                Click="Open_Click"
-                                CornerRadius="16"
-                                Foreground="White"
-                                Tag="{x:Bind FamilyName}" />
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    x:Uid="Library_Open"
+                                    Padding="20,7"
+                                    Background="{ThemeResource LzInstallBrush}"
+                                    Click="Open_Click"
+                                    CornerRadius="16"
+                                    Foreground="White"
+                                    Tag="{x:Bind FamilyName}" />
+                                <Button
+                                    x:Uid="Library_Uninstall"
+                                    Padding="16,7"
+                                    Background="#FF2A1018"
+                                    BorderBrush="#FF5C2433"
+                                    Click="Uninstall_Click"
+                                    CornerRadius="16"
+                                    Foreground="#FFFF8FA3"
+                                    Tag="{x:Bind}" />
+                            </StackPanel>
+                            <Rectangle x:Name="LzHoverGlow" Grid.ColumnSpan="3" Margin="-14" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="13" RadiusY="13" />
+                            <Border x:Name="LzHoverRing" Grid.ColumnSpan="3" Margin="-14" BorderBrush="{StaticResource LzHoverRingBrush}" BorderThickness="2" CornerRadius="13" IsHitTestVisible="False" Opacity="0" />
                         </Grid>
                     </DataTemplate>
                 </ItemsRepeater.ItemTemplate>
             </ItemsRepeater>
         </ScrollViewer>
-        <ProgressRing x:Name="Ring" Grid.Row="1" Width="44" Height="44" IsActive="False" />
+
+        <!--  Cronologia  -->
+        <ScrollViewer x:Name="HistoryView" Grid.Row="2" Margin="0,14,0,0" Visibility="Collapsed">
+            <ItemsRepeater ItemsSource="{x:Bind ViewModel.History}">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="10" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HistoryRow">
+                        <Grid
+                            Height="46"
+                            Padding="16,0"
+                            Background="#FF15131B"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            ColumnSpacing="16"
+                            CornerRadius="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind When}" />
+                            <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Text="{x:Bind Title}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="2" VerticalAlignment="Center" FontSize="12" Foreground="{x:Bind WhatBrush}" Text="{x:Bind What}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </ScrollViewer>
+        <TextBlock
+            x:Name="HistoryEmpty"
+            x:Uid="Library_HistoryEmpty"
+            Grid.Row="2"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Visibility="Collapsed" />
+        <ProgressRing x:Name="Ring" Grid.Row="2" Width="44" Height="44" IsActive="False" />
     </Grid>
 </Page>

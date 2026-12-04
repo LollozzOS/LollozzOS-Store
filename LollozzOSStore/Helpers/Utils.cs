@@ -411,6 +411,7 @@ class Utils
     )
     {
         // Scale up to 1.025
+        LzHover.Enter(sender);
         CreateOrUpdateSpringAnimation(ref springAnimation, compositor, 1.025f);
         if (sender is FrameworkElement element)
         {
@@ -436,6 +437,7 @@ class Utils
     )
     {
         // Scale back down to 1.0
+        LzHover.Exit(sender);
         CreateOrUpdateSpringAnimation(ref springAnimation, compositor, 1.0f);
         if (sender is FrameworkElement element)
         {

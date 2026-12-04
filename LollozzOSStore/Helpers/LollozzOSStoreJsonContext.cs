@@ -14,6 +14,8 @@ namespace LollozzOSStore.Helpers;
 [JsonSerializable(typeof(Dictionary<string, string>))]
 [JsonSerializable(typeof(List<DownloadItem>))]
 [JsonSerializable(typeof(List<UpdatesViewModel.CompletedUpdateEntry>))]
+[JsonSerializable(typeof(List<LollozzOSStore.Services.FavoriteEntry>))]
+[JsonSerializable(typeof(List<LollozzOSStore.Services.HistoryEntry>))]
 // Setting values
 [JsonSerializable(typeof(string))]
 [JsonSerializable(typeof(bool))]

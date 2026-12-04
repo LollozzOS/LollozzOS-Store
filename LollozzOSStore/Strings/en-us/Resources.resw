@@ -970,7 +970,7 @@ You can enable it by turning on Developer Mode in Windows Settings.</value>
     <value>Library</value>
   </data>
   <data name="Home_Featured.Text" xml:space="preserve">
-    <value>FEATURED</value>
+    <value>Featured</value>
   </data>
   <data name="Home_Discover.Text" xml:space="preserve">
     <value>Discover</value>
@@ -1042,5 +1042,315 @@ I can install it as a web app: a shortcut with its icon in Start and on the desk
   </data>
   <data name="WebApp_Failed" xml:space="preserve">
     <value>Could not create the shortcut.</value>
+  </data>
+  <data name="Export_Button.Text" xml:space="preserve">
+    <value>Download for another PC</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Download for another PC</value>
+  </data>
+  <data name="Export_Subtitle" xml:space="preserve">
+    <value>{0} · full package with dependencies</value>
+  </data>
+  <data name="Export_Message" xml:space="preserve">
+    <value>Saves the package and all its dependencies to a folder or USB drive, together with an INSTALLA.cmd file: on the other PC just run it as administrator, even offline.</value>
+  </data>
+  <data name="Export_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Export_Arch" xml:space="preserve">
+    <value>Architecture: {0}</value>
+  </data>
+  <data name="Export_Start" xml:space="preserve">
+    <value>Download here</value>
+  </data>
+  <data name="Export_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Export_Done" xml:space="preserve">
+    <value>Done. Folder ready:
+{0}</value>
+  </data>
+  <data name="Export_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Download failed: the Store did not provide a package for this app.</value>
+  </data>
+  <data name="Export_Downloading" xml:space="preserve">
+    <value>File {0} of {1}: {2}</value>
+  </data>
+  <data name="Fav_Header.Text" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Fav_Empty.Text" xml:space="preserve">
+    <value>No favorites yet. On any app page tap the heart next to Install.</value>
+  </data>
+  <data name="Fav_Add" xml:space="preserve">
+    <value>Add to favorites</value>
+  </data>
+  <data name="Fav_Remove" xml:space="preserve">
+    <value>Remove from favorites</value>
+  </data>
+  <data name="Fav_Count" xml:space="preserve">
+    <value>{0} apps saved on this PC</value>
+  </data>
+  <data name="Shell_Favorites.Content" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Shell_Categories.Content" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Shell_Gaming.Content" xml:space="preserve">
+    <value>Gaming LollozzOS</value>
+  </data>
+  <data name="Gaming_HeroTitle.Text" xml:space="preserve">
+    <value>Ready to play in one click</value>
+  </data>
+  <data name="Gaming_HeroSubtitle" xml:space="preserve">
+    <value>Everything you need for Xbox, Game Pass and Store games. {0} of {1} essentials to install.</value>
+  </data>
+  <data name="Gaming_HeroAllReady" xml:space="preserve">
+    <value>All Xbox essentials are installed: you're ready to play.</value>
+  </data>
+  <data name="Gaming_InstallAll.Text" xml:space="preserve">
+    <value>Install all</value>
+  </data>
+  <data name="Gaming_Essentials.Text" xml:space="preserve">
+    <value>Xbox essentials</value>
+  </data>
+  <data name="Gaming_Utilities.Text" xml:space="preserve">
+    <value>Gaming utilities</value>
+  </data>
+  <data name="Gaming_Note.Text" xml:space="preserve">
+    <value>"Install all" installs the missing Xbox essentials. Utilities open their app page.</value>
+  </data>
+  <data name="Gaming_Installed.Text" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Gaming_Install.Content" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Gaming_NotFound" xml:space="preserve">
+    <value>Not available in the Store for this PC</value>
+  </data>
+  <data name="Gaming_Sub_Xbox" xml:space="preserve">
+    <value>Xbox app and Game Pass</value>
+  </data>
+  <data name="Gaming_Sub_Services" xml:space="preserve">
+    <value>Xbox licenses and games</value>
+  </data>
+  <data name="Gaming_Sub_Identity" xml:space="preserve">
+    <value>Xbox account sign-in</value>
+  </data>
+  <data name="Gaming_Sub_GameBar" xml:space="preserve">
+    <value>Capture and overlay</value>
+  </data>
+  <data name="Gaming_Sub_Discord" xml:space="preserve">
+    <value>Voice chat</value>
+  </data>
+  <data name="Gaming_Sub_Spotify" xml:space="preserve">
+    <value>Music while playing</value>
+  </data>
+  <data name="Gaming_Sub_Nvidia" xml:space="preserve">
+    <value>NVIDIA graphics settings</value>
+  </data>
+  <data name="Gaming_Sub_Accessories" xml:space="preserve">
+    <value>Configure your controller</value>
+  </data>
+  <data name="Gaming_Status_Queued" xml:space="preserve">
+    <value>Queued…</value>
+  </data>
+  <data name="Gaming_Status_Downloading" xml:space="preserve">
+    <value>Downloading {0}%</value>
+  </data>
+  <data name="Gaming_Status_Installing" xml:space="preserve">
+    <value>Installing…</value>
+  </data>
+  <data name="Gaming_Status_Done" xml:space="preserve">
+    <value>Installed now</value>
+  </data>
+  <data name="Gaming_Status_Failed" xml:space="preserve">
+    <value>Failed: retry from the app page</value>
+  </data>
+  <data name="Cat_Header.Text" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Cat_Apps.Content" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Cat_Games.Content" xml:space="preserve">
+    <value>Games</value>
+  </data>
+  <data name="Cat_AppsTitle.Text" xml:space="preserve">
+    <value>App categories</value>
+  </data>
+  <data name="Cat_GamesTitle.Text" xml:space="preserve">
+    <value>Game genres</value>
+  </data>
+  <data name="Cat_Note.Text" xml:space="preserve">
+    <value>Each tile opens a Store search already filtered by Apps or Games.</value>
+  </data>
+  <data name="Cat_Productivity" xml:space="preserve">
+    <value>Productivity</value>
+  </data>
+  <data name="Cat_Productivity_Sub" xml:space="preserve">
+    <value>Office, notes, PDF</value>
+  </data>
+  <data name="Cat_Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Cat_Music_Sub" xml:space="preserve">
+    <value>Listen and create</value>
+  </data>
+  <data name="Cat_Photo" xml:space="preserve">
+    <value>Photo and video</value>
+  </data>
+  <data name="Cat_Photo_Sub" xml:space="preserve">
+    <value>Edit and watch</value>
+  </data>
+  <data name="Cat_Social" xml:space="preserve">
+    <value>Social</value>
+  </data>
+  <data name="Cat_Social_Sub" xml:space="preserve">
+    <value>Chat and community</value>
+  </data>
+  <data name="Cat_Utilities" xml:space="preserve">
+    <value>Utilities and tools</value>
+  </data>
+  <data name="Cat_Utilities_Sub" xml:space="preserve">
+    <value>System and files</value>
+  </data>
+  <data name="Cat_Entertainment" xml:space="preserve">
+    <value>Entertainment</value>
+  </data>
+  <data name="Cat_Entertainment_Sub" xml:space="preserve">
+    <value>Movies and series</value>
+  </data>
+  <data name="Cat_Education" xml:space="preserve">
+    <value>Education</value>
+  </data>
+  <data name="Cat_Education_Sub" xml:space="preserve">
+    <value>Learn something</value>
+  </data>
+  <data name="Cat_Developer" xml:space="preserve">
+    <value>Developer tools</value>
+  </data>
+  <data name="Cat_Developer_Sub" xml:space="preserve">
+    <value>For programmers</value>
+  </data>
+  <data name="Cat_Shooter" xml:space="preserve">
+    <value>Shooter</value>
+  </data>
+  <data name="Cat_Shooter_Sub" xml:space="preserve">
+    <value>FPS and battle royale</value>
+  </data>
+  <data name="Cat_Racing" xml:space="preserve">
+    <value>Racing</value>
+  </data>
+  <data name="Cat_Racing_Sub" xml:space="preserve">
+    <value>Cars and bikes</value>
+  </data>
+  <data name="Cat_Action" xml:space="preserve">
+    <value>Action and adventure</value>
+  </data>
+  <data name="Cat_Action_Sub" xml:space="preserve">
+    <value>Explore and fight</value>
+  </data>
+  <data name="Cat_Strategy" xml:space="preserve">
+    <value>Strategy</value>
+  </data>
+  <data name="Cat_Strategy_Sub" xml:space="preserve">
+    <value>Think and conquer</value>
+  </data>
+  <data name="Cat_Sports" xml:space="preserve">
+    <value>Sports</value>
+  </data>
+  <data name="Cat_Sports_Sub" xml:space="preserve">
+    <value>Football, basketball and more</value>
+  </data>
+  <data name="Cat_Rpg" xml:space="preserve">
+    <value>Role-playing</value>
+  </data>
+  <data name="Cat_Rpg_Sub" xml:space="preserve">
+    <value>Stories and characters</value>
+  </data>
+  <data name="Cat_Puzzle" xml:space="preserve">
+    <value>Puzzle and logic</value>
+  </data>
+  <data name="Cat_Puzzle_Sub" xml:space="preserve">
+    <value>Train your mind</value>
+  </data>
+  <data name="Cat_Simulation" xml:space="preserve">
+    <value>Simulation</value>
+  </data>
+  <data name="Cat_Simulation_Sub" xml:space="preserve">
+    <value>Build and manage</value>
+  </data>
+  <data name="Library_TabInstalled.Content" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Library_TabHistory.Content" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Library_ClearHistory.Content" xml:space="preserve">
+    <value>Clear history</value>
+  </data>
+  <data name="Library_Uninstall.Content" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Library_HistoryEmpty.Text" xml:space="preserve">
+    <value>History is empty: installs, updates and uninstalls appear here.</value>
+  </data>
+  <data name="Library_UpdateAvailable" xml:space="preserve">
+    <value>· update available ({0})</value>
+  </data>
+  <data name="Library_UpdateAll" xml:space="preserve">
+    <value>Update all ({0})</value>
+  </data>
+  <data name="Library_Today" xml:space="preserve">
+    <value>Today {0}</value>
+  </data>
+  <data name="Library_Yesterday" xml:space="preserve">
+    <value>Yesterday {0}</value>
+  </data>
+  <data name="Library_HistoryCount" xml:space="preserve">
+    <value>{0} recorded operations</value>
+  </data>
+  <data name="Library_UninstallTitle" xml:space="preserve">
+    <value>Uninstall {0}?</value>
+  </data>
+  <data name="Library_UninstallMessage" xml:space="preserve">
+    <value>The app and its local data will be removed from this Windows account.</value>
+  </data>
+  <data name="Library_UninstallConfirm" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Library_UninstallFailed" xml:space="preserve">
+    <value>Uninstall failed</value>
+  </data>
+  <data name="History_Installed" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="History_Installer" xml:space="preserve">
+    <value>Installed (.exe installer)</value>
+  </data>
+  <data name="History_Downloaded" xml:space="preserve">
+    <value>Downloaded</value>
+  </data>
+  <data name="History_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="History_UpdatedTo" xml:space="preserve">
+    <value>Updated {0}</value>
+  </data>
+  <data name="History_WebApp" xml:space="preserve">
+    <value>Installed as web app</value>
+  </data>
+  <data name="History_Uninstalled" xml:space="preserve">
+    <value>Uninstalled</value>
+  </data>
+  <data name="History_Exported" xml:space="preserve">
+    <value>Exported for another PC</value>
   </data>
 </root>

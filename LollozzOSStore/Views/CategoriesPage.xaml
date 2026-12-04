@@ -1,0 +1,40 @@
+<Page
+    x:Class="LollozzOSStore.Views.CategoriesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer x:Name="Scroller">
+        <StackPanel Padding="34,24,34,34" Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="18">
+                <TextBlock x:Uid="Cat_Header" VerticalAlignment="Center" FontSize="28" FontWeight="SemiBold" />
+                <Border
+                    Padding="4"
+                    Background="#FF15131B"
+                    BorderBrush="#FF2A2338"
+                    BorderThickness="1"
+                    CornerRadius="20">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <Button
+                            x:Name="AppsToggle"
+                            x:Uid="Cat_Apps"
+                            Padding="18,6"
+                            BorderThickness="0"
+                            Click="AppsToggle_Click"
+                            CornerRadius="16" />
+                        <Button
+                            x:Name="GamesToggle"
+                            x:Uid="Cat_Games"
+                            Padding="18,6"
+                            BorderThickness="0"
+                            Click="GamesToggle_Click"
+                            CornerRadius="16" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <TextBlock x:Name="AppsTitle" x:Uid="Cat_AppsTitle" Margin="0,4,0,0" FontSize="22" FontWeight="SemiBold" />
+            <VariableSizedWrapGrid x:Name="AppsGrid" ItemHeight="132" ItemWidth="290" Orientation="Horizontal" />
+            <TextBlock x:Name="GamesTitle" x:Uid="Cat_GamesTitle" Margin="0,8,0,0" FontSize="22" FontWeight="SemiBold" />
+            <VariableSizedWrapGrid x:Name="GamesGrid" ItemHeight="132" ItemWidth="290" Orientation="Horizontal" />
+            <TextBlock x:Uid="Cat_Note" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

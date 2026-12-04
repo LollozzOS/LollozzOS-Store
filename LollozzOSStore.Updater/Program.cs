@@ -204,6 +204,22 @@ internal sealed class Updater
 
         Log.Write($"Copied {copied} files. Relaunching {_options.ExecutablePath}");
 
+        // (LollozzOS) se installato con il setup, aggiorna la versione mostrata in "App installate"
+        try
+        {
+            var ver = System.Diagnostics.FileVersionInfo.GetVersionInfo(_options.ExecutablePath).FileVersion;
+            if (!string.IsNullOrWhiteSpace(ver) && OperatingSystem.IsWindows())
+            {
+                using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                    @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{7C4F2A1E-5B9D-4E3A-9F61-1A2B3C4D5E6F}_is1", writable: true);
+                key?.SetValue("DisplayVersion", ver);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Registry version update skipped: {ex.Message}");
+        }
+
         Process.Start(
             new ProcessStartInfo
             {

@@ -61,6 +61,31 @@ public sealed partial class SearchPage : Page, IViewModelPage<SearchViewModel>
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        // (LollozzOS) "categoria:<filtro media>:<parola chiave>|<etichetta>" arriva dalla pagina Categorie
+        if (e.Parameter is string cat && cat.StartsWith("categoria:", StringComparison.Ordinal))
+        {
+            if (e.NavigationMode == NavigationMode.Back && ViewModel.HasCachedResults)
+            {
+                CardView.SelectedFilterIndex1 = ViewModel.F1Index;
+                CardView.SelectedFilterIndex2 = ViewModel.F2Index;
+                return;
+            }
+            var body = cat.Substring("categoria:".Length);
+            var colon = body.IndexOf(':');
+            var bar = body.IndexOf('|');
+            if (colon > 0 && bar > colon && int.TryParse(body[..colon], out var media))
+            {
+                ViewModel.Query = body[(colon + 1)..bar];
+                ViewModel.CategoryLabel = body[(bar + 1)..];
+                ViewModel.HasCachedResults = false;
+                ViewModel.FirstVisibleIndex = 0;
+                CardView.SelectedFilterIndex1 = media;
+                CardView.SelectedFilterIndex2 = 0;
+                await CardView.ApplyFilters();
+            }
+            return;
+        }
+        ViewModel.CategoryLabel = null;
         if (e.Parameter is string query)
         {
             if (ViewModel.HasCachedResults && ViewModel.Query == query)

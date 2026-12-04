@@ -107,18 +107,14 @@ public sealed partial class HomePage : Page, IViewModelPage<HomeViewModel>
 
     private void Card_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
-        _compositor ??= ElementCompositionPreview.GetElementVisual(this).Compositor;
+        _compositor ??= Microsoft.UI.Xaml.Media.CompositionTarget.GetCompositorForCurrentThread();
         Utils.HandlePointerEntered(sender, e, ref _spring, _compositor);
-        if (sender is Grid g)
-            g.BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["LzCardHoverBorderBrush"];
     }
 
     private void Card_PointerExited(object sender, PointerRoutedEventArgs e)
     {
-        _compositor ??= ElementCompositionPreview.GetElementVisual(this).Compositor;
+        _compositor ??= Microsoft.UI.Xaml.Media.CompositionTarget.GetCompositorForCurrentThread();
         Utils.HandlePointerExited(sender, e, ref _spring, _compositor);
-        if (sender is Grid g)
-            g.BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"];
     }
 
     private async void Card_Tapped(object sender, TappedRoutedEventArgs e)

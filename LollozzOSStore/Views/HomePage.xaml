@@ -92,6 +92,9 @@
                         </Border>
                     </Grid>
                 </StackPanel>
+                <!--  (LollozzOS) alone + bordo viola che pulsano al passaggio del mouse  -->
+                <Rectangle x:Name="LzHoverGlow" Grid.RowSpan="2" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="15" RadiusY="15" />
+                <Border x:Name="LzHoverRing" Grid.RowSpan="2" BorderBrush="{StaticResource LzHoverRingBrush}" BorderThickness="2" CornerRadius="15" IsHitTestVisible="False" Opacity="0" />
             </Grid>
         </DataTemplate>
 
@@ -136,8 +139,8 @@
                     Spacing="4">
                     <TextBlock
                         x:Uid="Home_Featured"
-                        CharacterSpacing="120"
-                        FontSize="12"
+                        FontSize="13"
+                        FontWeight="SemiBold"
                         Foreground="#FFD7C4FF" />
                     <TextBlock
                         MaxWidth="560"

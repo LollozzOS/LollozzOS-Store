@@ -50,6 +50,16 @@
         <GradientStop Offset="1" Color="#FF6A1EE6" />
       </LinearGradientBrush>
       <SolidColorBrush x:Key="LzCardHoverBorderBrush" Color="#FF7B4AE0" />
+      <LinearGradientBrush x:Key="LzHoverRingBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#FFC08CFF" />
+        <GradientStop Offset="0.5" Color="#FF965AFF" />
+        <GradientStop Offset="1" Color="#FF6A1EE6" />
+      </LinearGradientBrush>
+      <RadialGradientBrush x:Key="LzHoverGlowBrush" Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.95" RadiusY="0.85">
+        <GradientStop Offset="0" Color="#55965AFF" />
+        <GradientStop Offset="0.6" Color="#1A965AFF" />
+        <GradientStop Offset="1" Color="#00965AFF" />
+      </RadialGradientBrush>
       <!-- (LollozzOS) finestre di dialogo nitide: fondo scuro pieno, bordo viola, pulsante principale a sfumatura -->
       <Style x:Key="LzDialogPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
         <Setter Property="Background" Value="{StaticResource LzInstallBrush}" />

@@ -147,8 +147,52 @@ public sealed partial class ShellPage : Page
         if (XamlRoot is null)
             return;
 
+        // (LollozzOS) numero di aggiornamenti delle app accanto a "Aggiornamenti"
+        var updatesVm = App.GetService<UpdatesViewModel>();
+        updatesVm.AvailableUpdates.CollectionChanged += (_, _) => RefreshUpdatesBadge(updatesVm);
+        updatesVm.PropertyChanged += (_, a) =>
+        {
+            if (a.PropertyName == nameof(UpdatesViewModel.AvailableUpdates))
+            {
+                updatesVm.AvailableUpdates.CollectionChanged += (_, _) => RefreshUpdatesBadge(updatesVm);
+                RefreshUpdatesBadge(updatesVm);
+            }
+        };
+        RefreshUpdatesBadge(updatesVm);
+
         await CheckSideloadingAsync(XamlRoot);
         await _appUpdatePromptService.CheckForUpdatesOnStartupAsync(XamlRoot);
+
+        // controllo aggiornamenti delle app installate, in sottofondo, poco dopo l'avvio
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(6));
+            await updatesVm.CheckAtStartupAsync();
+        }
+        catch
+        {
+        }
+    }
+
+    private void RefreshUpdatesBadge(UpdatesViewModel vm)
+    {
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            try
+            {
+                var n = vm.AvailableUpdates.Count;
+                UpdatesNavItem.InfoBadge = n > 0
+                    ? new InfoBadge
+                    {
+                        Value = n,
+                        Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["LzInstallBrush"],
+                    }
+                    : null;
+            }
+            catch
+            {
+            }
+        });
     }
 
     private async Task CheckSideloadingAsync(XamlRoot xamlRoot)

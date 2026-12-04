@@ -184,7 +184,7 @@ public sealed partial class CardViewControl : UserControl
         // Ensure compositor is initialized
         if (_compositor == null)
         {
-            _compositor = ElementCompositionPreview.GetElementVisual(this).Compositor;
+            _compositor = Microsoft.UI.Xaml.Media.CompositionTarget.GetCompositorForCurrentThread();
         }
 
         Utils.HandlePointerEntered(sender, e, ref _springAnimation, _compositor);
@@ -195,7 +195,7 @@ public sealed partial class CardViewControl : UserControl
         // Ensure compositor is initialized
         if (_compositor == null)
         {
-            _compositor = ElementCompositionPreview.GetElementVisual(this).Compositor;
+            _compositor = Microsoft.UI.Xaml.Media.CompositionTarget.GetCompositorForCurrentThread();
         }
 
         Utils.HandlePointerExited(sender, e, ref _springAnimation, _compositor);
