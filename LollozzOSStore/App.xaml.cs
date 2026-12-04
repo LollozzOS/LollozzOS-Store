@@ -119,6 +119,10 @@ public partial class App : Application
                     services.AddSingleton<Advanced_SearchViewModel>();
                     services.AddTransient<Advanced_SearchPage>();
 
+                    services.AddTransient<HomePage>();
+                    services.AddSingleton<HomeViewModel>();
+                    services.AddTransient<LibraryPage>();
+                    services.AddTransient<LibraryViewModel>();
                     services.AddTransient<MainPage>();
                     services.AddSingleton<MainViewModel>();
                     services.AddTransient<SearchPage>();

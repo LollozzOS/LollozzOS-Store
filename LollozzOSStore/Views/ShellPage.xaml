@@ -394,10 +394,24 @@
                 <Thickness x:Key="NavigationViewContentMargin">0,0,0,0</Thickness>
             </NavigationView.Resources>
             <NavigationView.MenuItems>
-                <NavigationViewItem x:Uid="Shell_Main" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.MainViewModel"
+                <NavigationViewItem x:Uid="Shell_Main" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.HomeViewModel"
                                     PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
                     <NavigationViewItem.Icon>
-                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="" />
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE80F;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Shell_App" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.MainViewModel"
+                                    helpers:NavigationHelper.NavigateParameter="filtro:0:0"
+                                    PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE71D;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Shell_Games" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.MainViewModel"
+                                    helpers:NavigationHelper.NavigateParameter="filtro:1:0"
+                                    PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE7FC;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="Shell_Advanced_Search" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.Advanced_SearchViewModel"
@@ -413,7 +427,13 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
-            <NavigationView.FooterMenuItems>  
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Uid="Shell_Library" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.LibraryViewModel"
+                                    PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE8F1;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem x:Uid="Shell_Updates" helpers:NavigationHelper.NavigateTo="LollozzOSStore.ViewModels.UpdatesViewModel"
                                     PointerEntered="NavItem_PointerEntered" PointerExited="NavItem_PointerExited">
                     <NavigationViewItem.Icon>
@@ -427,7 +447,13 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.FooterMenuItems>
-            <Frame x:Name="NavigationFrame" Margin="0" />
+            <Frame x:Name="NavigationFrame" Margin="0">
+                <Frame.ContentTransitions>
+                    <TransitionCollection>
+                        <NavigationThemeTransition />
+                    </TransitionCollection>
+                </Frame.ContentTransitions>
+            </Frame>
         </NavigationView>
         <!--  visual state for titlebar -->
         <VisualStateManager.VisualStateGroups>

@@ -657,6 +657,36 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
             StringComparison.OrdinalIgnoreCase
         );
 
+    private async Task OfferWebAppAsync(DownloadItem item, string? mainPackagePath)
+    {
+        var title = _currentProductInfo?.Title ?? item.Title ?? "App web";
+        var url = WebAppHelper.FindUrl(item.PackageFamilyName ?? _currentProductInfo?.PackageFamilyName, mainPackagePath);
+
+        var dialog = new ContentDialog
+        {
+            Title = "WebApp_Title".GetLocalized(),
+            Content = url != null
+                ? "WebApp_Message".GetLocalizedFormat(title)
+                : "Install_Error_RequiresEdge".GetLocalized(),
+            PrimaryButtonText = url != null ? "WebApp_Install".GetLocalized() : string.Empty,
+            CloseButtonText = "Common_Cancel".GetLocalized(),
+            DefaultButton = ContentDialogButton.Primary,
+            XamlRoot = App.MainWindow.Content.XamlRoot,
+        };
+        if (await dialog.ShowAsync() != ContentDialogResult.Primary || url == null)
+            return;
+
+        var ok = await WebAppHelper.CreateWebAppAsync(title, url, _currentProductInfo?.Logo?.Url ?? item.LogoUrl);
+        var done = new ContentDialog
+        {
+            Title = ok ? "WebApp_DoneTitle".GetLocalized() : "Install_Dialog_Title".GetLocalized(),
+            Content = ok ? "WebApp_DoneMessage".GetLocalizedFormat(title) : "WebApp_Failed".GetLocalized(),
+            CloseButtonText = "Common_OK".GetLocalized(),
+            XamlRoot = App.MainWindow.Content.XamlRoot,
+        };
+        await done.ShowAsync();
+    }
+
     private async Task ShowInstallationFailedPopupIfAvailableAsync(DownloadItem item)
     {
         if (item.LastInstallError == null)
@@ -665,6 +695,13 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
         try
         {
             var mainPackagePath = PickMainPackage(item.DownloadedFiles);
+
+            // (LollozzOS) app che sono solo siti web dentro Edge: proponi "Installa come app web"
+            if (IsCurrentProduct(item) && WebAppHelper.IsEdgeHostError(item.LastInstallError))
+            {
+                await OfferWebAppAsync(item, mainPackagePath);
+                return;
+            }
 
             if (IsCurrentProduct(item))
             {
@@ -822,7 +859,7 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
 
         InstallButton.Background = enabled
             ? (Microsoft.UI.Xaml.Media.Brush)
-                Application.Current.Resources["AccentFillColorDefaultBrush"]
+                Application.Current.Resources["LzInstallBrush"]
             : (Microsoft.UI.Xaml.Media.Brush)
                 Application.Current.Resources["ControlFillColorDisabledBrush"];
     }

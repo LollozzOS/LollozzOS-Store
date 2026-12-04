@@ -1,0 +1,264 @@
+<Page
+    x:Class="LollozzOSStore.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helper="using:LollozzOSStore.Helpers"
+    xmlns:model="using:StoreListings.Library">
+    <Page.Resources>
+        <helper:StringToUriConverter x:Key="StringToUriConverter" />
+        <helper:OneDecimalPlaceConverter x:Key="OneDecimalPlaceConverter" />
+        <helper:HideElementConverter x:Key="HideElementConverter" />
+
+        <Style x:Key="LzChipStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="18,8" />
+            <Setter Property="Background" Value="#FF17141F" />
+            <Setter Property="BorderBrush" Value="#FF2A2338" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <!--  Scheda app: alone colorato preso dall'icona originale (immagine sfocata)  -->
+        <DataTemplate x:Key="LzCardTemplate" x:DataType="model:Card">
+            <Grid
+                Width="176"
+                Height="222"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="16"
+                PointerEntered="Card_PointerEntered"
+                PointerExited="Card_PointerExited"
+                Tag="{x:Bind}"
+                Tapped="Card_Tapped">
+                <Image
+                    Height="130"
+                    VerticalAlignment="Top"
+                    Opacity="0.55"
+                    Stretch="UniformToFill">
+                    <Image.Source>
+                        <BitmapImage DecodePixelWidth="6" UriSource="{x:Bind Image.Url, Converter={StaticResource StringToUriConverter}}" />
+                    </Image.Source>
+                </Image>
+                <Rectangle Height="130" VerticalAlignment="Top">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#00000000" />
+                            <GradientStop Offset="1" Color="#FF15131B" />
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <StackPanel Padding="14">
+                    <Border
+                        Width="68"
+                        Height="68"
+                        HorizontalAlignment="Left"
+                        CornerRadius="16">
+                        <Image Stretch="UniformToFill">
+                            <Image.Source>
+                                <BitmapImage DecodePixelWidth="136" UriSource="{x:Bind Image.Url, Converter={StaticResource StringToUriConverter}}" />
+                            </Image.Source>
+                        </Image>
+                    </Border>
+                    <TextBlock
+                        Height="40"
+                        Margin="0,14,0,0"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        MaxLines="2"
+                        Text="{x:Bind Title}"
+                        TextTrimming="CharacterEllipsis"
+                        TextWrapping="Wrap" />
+                    <Grid Margin="0,10,0,0">
+                        <StackPanel
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="4"
+                            Visibility="{x:Bind AverageRating, Converter={StaticResource HideElementConverter}}">
+                            <TextBlock FontSize="12" Foreground="#FFFFC857" Text="★" />
+                            <TextBlock FontSize="12" Text="{x:Bind AverageRating, Converter={StaticResource OneDecimalPlaceConverter}}" />
+                        </StackPanel>
+                        <Border
+                            Padding="10,3"
+                            HorizontalAlignment="Right"
+                            Background="#29965AFF"
+                            CornerRadius="10"
+                            Visibility="{x:Bind DisplayPrice, Converter={StaticResource HideElementConverter}}">
+                            <TextBlock
+                                FontSize="11"
+                                FontWeight="SemiBold"
+                                Foreground="#FFC9B2FF"
+                                Text="{x:Bind DisplayPrice}" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <!--  Banner in evidenza  -->
+        <DataTemplate x:Key="LzHeroTemplate" x:DataType="model:Card">
+            <Grid CornerRadius="22" Tag="{x:Bind}" Tapped="Card_Tapped">
+                <Image Opacity="0.8" Stretch="UniformToFill">
+                    <Image.Source>
+                        <BitmapImage DecodePixelWidth="5" UriSource="{x:Bind Image.Url, Converter={StaticResource StringToUriConverter}}" />
+                    </Image.Source>
+                </Image>
+                <Rectangle>
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <GradientStop Offset="0" Color="#F2120626" />
+                            <GradientStop Offset="0.55" Color="#B33B0F8A" />
+                            <GradientStop Offset="1" Color="#335F14D6" />
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Border
+                    Width="170"
+                    Height="170"
+                    Margin="0,0,90,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    CornerRadius="40"
+                    RenderTransformOrigin="0.5,0.5">
+                    <Border.RenderTransform>
+                        <RotateTransform Angle="-8" />
+                    </Border.RenderTransform>
+                    <Image Stretch="UniformToFill">
+                        <Image.Source>
+                            <BitmapImage DecodePixelWidth="340" UriSource="{x:Bind Image.Url, Converter={StaticResource StringToUriConverter}}" />
+                        </Image.Source>
+                    </Image>
+                </Border>
+                <StackPanel
+                    Margin="34,0,0,30"
+                    VerticalAlignment="Bottom"
+                    Spacing="4">
+                    <TextBlock
+                        x:Uid="Home_Featured"
+                        CharacterSpacing="120"
+                        FontSize="12"
+                        Foreground="#FFD7C4FF" />
+                    <TextBlock
+                        MaxWidth="560"
+                        FontSize="38"
+                        FontWeight="Bold"
+                        Text="{x:Bind Title}"
+                        TextTrimming="CharacterEllipsis" />
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Spacing="6"
+                        Visibility="{x:Bind AverageRating, Converter={StaticResource HideElementConverter}}">
+                        <TextBlock Foreground="#FFFFC857" Text="★" />
+                        <TextBlock Text="{x:Bind AverageRating, Converter={StaticResource OneDecimalPlaceConverter}}" />
+                        <TextBlock Foreground="#FFB9AFCC" Text="·" />
+                        <TextBlock Foreground="#FFB9AFCC" Text="{x:Bind DisplayPrice}" />
+                    </StackPanel>
+                    <Border
+                        Margin="0,14,0,0"
+                        Padding="26,10"
+                        HorizontalAlignment="Left"
+                        Background="White"
+                        CornerRadius="20">
+                        <TextBlock
+                            x:Uid="Home_Discover"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Foreground="#FF2A0D63" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <ScrollViewer x:Name="Scroller" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Root" Padding="34,20,34,40" Spacing="6">
+                <!--  Banner  -->
+                <Grid Height="270">
+                    <FlipView
+                        x:Name="HeroFlip"
+                        Background="Transparent"
+                        CornerRadius="22"
+                        ItemTemplate="{StaticResource LzHeroTemplate}"
+                        ItemsSource="{x:Bind ViewModel.Featured}" />
+                    <PipsPager
+                        x:Name="HeroPips"
+                        Margin="0,0,24,14"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        SelectedPageIndex="{x:Bind HeroFlip.SelectedIndex, Mode=TwoWay}" />
+                </Grid>
+
+                <!--  Categorie  -->
+                <StackPanel
+                    Margin="0,18,0,0"
+                    Orientation="Horizontal"
+                    Spacing="10">
+                    <Button x:Uid="Home_ChipApps" Click="Chip_Click" Style="{StaticResource LzChipStyle}" Tag="0:0" />
+                    <Button x:Uid="Home_ChipGames" Click="Chip_Click" Style="{StaticResource LzChipStyle}" Tag="1:0" />
+                    <Button x:Uid="Home_ChipTrending" Click="Chip_Click" Style="{StaticResource LzChipStyle}" Tag="0:2" />
+                    <Button x:Uid="Home_ChipPaid" Click="Chip_Click" Style="{StaticResource LzChipStyle}" Tag="0:1" />
+                    <Button x:Uid="Home_ChipDeals" Click="Chip_Click" Style="{StaticResource LzChipStyle}" Tag="0:3" />
+                    <Button x:Uid="Home_ChipBest" Click="Chip_Click" Style="{StaticResource LzChipStyle}" Tag="0:4" />
+                </StackPanel>
+
+                <!--  Riga 1  -->
+                <Grid Margin="0,22,0,10">
+                    <TextBlock x:Uid="Home_RowTopFree" FontSize="22" FontWeight="SemiBold" />
+                    <HyperlinkButton x:Uid="Home_SeeAll" HorizontalAlignment="Right" Click="Chip_Click" Tag="0:0" />
+                </Grid>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+                    <ItemsRepeater
+                        Margin="0,6,0,14"
+                        ElementPrepared="Repeater_ElementPrepared"
+                        ItemTemplate="{StaticResource LzCardTemplate}"
+                        ItemsSource="{x:Bind ViewModel.TopFreeApps}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Orientation="Horizontal" Spacing="16" />
+                        </ItemsRepeater.Layout>
+                    </ItemsRepeater>
+                </ScrollViewer>
+
+                <!--  Riga 2  -->
+                <Grid Margin="0,14,0,10">
+                    <TextBlock x:Uid="Home_RowGames" FontSize="22" FontWeight="SemiBold" />
+                    <HyperlinkButton x:Uid="Home_SeeAll" HorizontalAlignment="Right" Click="Chip_Click" Tag="1:0" />
+                </Grid>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+                    <ItemsRepeater
+                        Margin="0,6,0,14"
+                        ElementPrepared="Repeater_ElementPrepared"
+                        ItemTemplate="{StaticResource LzCardTemplate}"
+                        ItemsSource="{x:Bind ViewModel.TopGames}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Orientation="Horizontal" Spacing="16" />
+                        </ItemsRepeater.Layout>
+                    </ItemsRepeater>
+                </ScrollViewer>
+
+                <!--  Riga 3  -->
+                <Grid Margin="0,14,0,10">
+                    <TextBlock x:Uid="Home_RowTrending" FontSize="22" FontWeight="SemiBold" />
+                    <HyperlinkButton x:Uid="Home_SeeAll" HorizontalAlignment="Right" Click="Chip_Click" Tag="0:2" />
+                </Grid>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+                    <ItemsRepeater
+                        Margin="0,6,0,14"
+                        ElementPrepared="Repeater_ElementPrepared"
+                        ItemTemplate="{StaticResource LzCardTemplate}"
+                        ItemsSource="{x:Bind ViewModel.Trending}">
+                        <ItemsRepeater.Layout>
+                            <StackLayout Orientation="Horizontal" Spacing="16" />
+                        </ItemsRepeater.Layout>
+                    </ItemsRepeater>
+                </ScrollViewer>
+            </StackPanel>
+        </ScrollViewer>
+
+        <ProgressRing
+            x:Name="LoadingRing"
+            Width="48"
+            Height="48"
+            IsActive="False" />
+    </Grid>
+</Page>

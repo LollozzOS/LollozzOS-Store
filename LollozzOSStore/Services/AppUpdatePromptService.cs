@@ -11,7 +11,8 @@ public sealed partial class AppUpdatePromptService
 {
     private const string CheckUpdatesOnStartupKey = "CheckForAppUpdatesOnStartup";
     private const string LastUpdateCheckKey = "LastAppUpdateCheckUtc";
-    private static readonly TimeSpan StartupCheckInterval = TimeSpan.FromHours(24);
+    // (LollozzOS) controllo a ogni avvio: "Più tardi" lo ripropone all'apertura successiva
+    private static readonly TimeSpan StartupCheckInterval = TimeSpan.Zero;
     private const string RuntimeLoggerCategory = "LollozzOSStore.Runtime";
     private const string DefaultCheckForUpdatesLabel = "Check for updates";
 
@@ -427,6 +428,10 @@ public sealed partial class AppUpdatePromptService
     {
         var latestLabel = release.LatestVersion?.ToString() ?? release.TagName;
         var confirmMessage = "Settings_UpdaterConfirmContent".GetLocalizedFormat(latestLabel);
+        if (!string.IsNullOrWhiteSpace(release.Notes))
+        {
+            confirmMessage += "\n\n" + release.Notes.Trim();
+        }
 
         var dialogContent = new UpdateDialogContent();
         var messageTextBlock = dialogContent.StatusMessageTextBlockControl;
@@ -442,10 +447,10 @@ public sealed partial class AppUpdatePromptService
 
         var dialog = new ContentDialog
         {
-            Title = "Settings_UpdaterConfirmTitle".GetLocalized(),
+            Title = BuildUpdateHeader(latestLabel, release.CurrentVersion?.ToString()),
             Content = dialogContent,
-            PrimaryButtonText = "Settings_UpdaterConfirmPrimary".GetLocalized(),
-            CloseButtonText = closeLabel,
+            PrimaryButtonText = "Update_InstallNow".GetLocalized(),
+            CloseButtonText = "Update_Later".GetLocalized(),
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = xamlRoot,
         };
@@ -647,6 +652,56 @@ public sealed partial class AppUpdatePromptService
     {
         var enabled = checkOnStartup.IsChecked != false;
         await _localSettingsService.SaveSettingAsync(CheckUpdatesOnStartupKey, enabled);
+    }
+
+    // (LollozzOS) intestazione del pop-up di aggiornamento: icona + sfumatura viola
+    private static UIElement BuildUpdateHeader(string latest, string? current)
+    {
+        var icon = new Microsoft.UI.Xaml.Controls.Image
+        {
+            Width = 56,
+            Height = 56,
+            Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(
+                new Uri(Path.Combine(AppContext.BaseDirectory, "Assets", "LollozzOSStore.ico"))
+            ),
+        };
+        var title = new TextBlock
+        {
+            Text = "Settings_UpdaterConfirmTitle".GetLocalized(),
+            FontSize = 22,
+            FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+            Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.White),
+        };
+        var sub = new TextBlock
+        {
+            Text = "Update_Versions".GetLocalizedFormat(latest, current ?? "?"),
+            FontSize = 13,
+            Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(
+                Windows.UI.Color.FromArgb(255, 0xD7, 0xC4, 0xFF)
+            ),
+        };
+        var texts = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2 };
+        texts.Children.Add(title);
+        texts.Children.Add(sub);
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 16 };
+        row.Children.Add(icon);
+        row.Children.Add(texts);
+
+        var brush = new Microsoft.UI.Xaml.Media.LinearGradientBrush
+        {
+            StartPoint = new Windows.Foundation.Point(0, 0),
+            EndPoint = new Windows.Foundation.Point(1, 1),
+        };
+        brush.GradientStops.Add(new Microsoft.UI.Xaml.Media.GradientStop { Offset = 0, Color = Windows.UI.Color.FromArgb(255, 0x8A, 0x3D, 0xFF) });
+        brush.GradientStops.Add(new Microsoft.UI.Xaml.Media.GradientStop { Offset = 1, Color = Windows.UI.Color.FromArgb(255, 0x2A, 0x0C, 0x63) });
+
+        return new Border
+        {
+            Background = brush,
+            CornerRadius = new CornerRadius(14),
+            Padding = new Thickness(18),
+            Child = row,
+        };
     }
 
     private async Task<bool> GetCheckOnStartupEnabledAsync()

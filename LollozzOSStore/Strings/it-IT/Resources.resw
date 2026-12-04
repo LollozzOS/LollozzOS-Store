@@ -963,4 +963,84 @@ Puoi attivarla nelle Impostazioni di Windows.</value>
   <data name="Status_Downloaded" xml:space="preserve">
     <value>Scaricato</value>
   </data>
+  <data name="Shell_Games.Content" xml:space="preserve">
+    <value>Giochi</value>
+  </data>
+  <data name="Shell_Library.Content" xml:space="preserve">
+    <value>Raccolta</value>
+  </data>
+  <data name="Home_Featured.Text" xml:space="preserve">
+    <value>IN EVIDENZA</value>
+  </data>
+  <data name="Home_Discover.Text" xml:space="preserve">
+    <value>Scopri</value>
+  </data>
+  <data name="Home_ChipApps.Content" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Home_ChipGames.Content" xml:space="preserve">
+    <value>Giochi</value>
+  </data>
+  <data name="Home_ChipTrending.Content" xml:space="preserve">
+    <value>Di tendenza</value>
+  </data>
+  <data name="Home_ChipPaid.Content" xml:space="preserve">
+    <value>A pagamento</value>
+  </data>
+  <data name="Home_ChipDeals.Content" xml:space="preserve">
+    <value>Offerte</value>
+  </data>
+  <data name="Home_ChipBest.Content" xml:space="preserve">
+    <value>Più venduti</value>
+  </data>
+  <data name="Home_RowTopFree.Text" xml:space="preserve">
+    <value>Più scaricati gratis</value>
+  </data>
+  <data name="Home_RowGames.Text" xml:space="preserve">
+    <value>Giochi del momento</value>
+  </data>
+  <data name="Home_RowTrending.Text" xml:space="preserve">
+    <value>Di tendenza</value>
+  </data>
+  <data name="Home_SeeAll.Content" xml:space="preserve">
+    <value>Vedi tutto ›</value>
+  </data>
+  <data name="Library_Header.Text" xml:space="preserve">
+    <value>Raccolta</value>
+  </data>
+  <data name="Library_Count" xml:space="preserve">
+    <value>{0} app installate dallo Store</value>
+  </data>
+  <data name="Library_Open.Content" xml:space="preserve">
+    <value>Apri</value>
+  </data>
+  <data name="Update_InstallNow" xml:space="preserve">
+    <value>Installa ora</value>
+  </data>
+  <data name="Update_Later" xml:space="preserve">
+    <value>Più tardi</value>
+  </data>
+  <data name="Update_Versions" xml:space="preserve">
+    <value>LollozzOS Store {0} · versione attuale {1}</value>
+  </data>
+  <data name="WebApp_Title" xml:space="preserve">
+    <value>Installa come app web</value>
+  </data>
+  <data name="WebApp_Message" xml:space="preserve">
+    <value>{0} su Windows è solo un sito web che funziona dentro Microsoft Edge, che LollozzOS non include.
+
+Posso installarlo come app web: un collegamento con la sua icona nel menu Start e sul desktop, che si apre in una finestra tutta sua con il browser già presente. Nessun servizio in background.</value>
+  </data>
+  <data name="WebApp_Install" xml:space="preserve">
+    <value>Installa come app web</value>
+  </data>
+  <data name="WebApp_DoneTitle" xml:space="preserve">
+    <value>App web installata</value>
+  </data>
+  <data name="WebApp_DoneMessage" xml:space="preserve">
+    <value>{0} ora è nel menu Start e sul desktop.</value>
+  </data>
+  <data name="WebApp_Failed" xml:space="preserve">
+    <value>Non è stato possibile creare il collegamento.</value>
+  </data>
 </root>

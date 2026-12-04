@@ -100,6 +100,27 @@
     <Grid>
         <ScrollViewer>
             <Grid>
+                <!--  (LollozzOS) intestazione a tema con l'app: icona originale sfocata + sfumatura  -->
+                <Grid
+                    x:Name="AppBackdrop"
+                    Height="480"
+                    VerticalAlignment="Top"
+                    IsHitTestVisible="False">
+                    <Image Opacity="0.75" Stretch="UniformToFill">
+                        <Image.Source>
+                            <BitmapImage DecodePixelWidth="5" UriSource="{x:Bind AppData.LogoUrl, Mode=OneWay, Converter={StaticResource StringToUriConverter}}" />
+                        </Image.Source>
+                    </Image>
+                    <Rectangle>
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0" Color="#590E0D12" />
+                                <GradientStop Offset="0.55" Color="#CC0E0D12" />
+                                <GradientStop Offset="1" Color="#FF0E0D12" />
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </Grid>
                 <StackPanel
                     x:Name="LoadingOverlay"
                     HorizontalAlignment="Center"
@@ -134,10 +155,10 @@
                             <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
                                 <!--  App Icon  -->
                                 <Border
-                                    Width="80"
-                                    Height="80"
-                                    Margin="0,0,12,0"
-                                    CornerRadius="10">
+                                    Width="128"
+                                    Height="128"
+                                    Margin="0,0,24,0"
+                                    CornerRadius="30">
                                     <Image Stretch="Fill">
                                         <Image.Source>
                                             <BitmapImage UriSource="{x:Bind AppData.LogoUrl, Mode=OneWay, Converter={StaticResource StringToUriConverter}}" />
@@ -147,7 +168,9 @@
                                 <StackPanel>
                                     <!--  App Name and Publisher  -->
                                     <TextBlock
-                                        FontSize="26"
+                                        Margin="0,8,0,2"
+                                        FontSize="36"
+                                        FontWeight="Bold"
                                         Style="{ThemeResource TitleTextBlockStyle}"
                                         Text="{x:Bind AppData.Title, Mode=OneWay}" />
                                     <TextBlock
@@ -241,12 +264,13 @@
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <SplitButton
                             x:Name="InstallButton"
-                            Height="40"
-                            MinWidth="120"
-                            Background="{ThemeResource AccentFillColorDefaultBrush}"
+                            Height="44"
+                            MinWidth="160"
+                            Background="{ThemeResource LzInstallBrush}"
+                            CornerRadius="22"
                             Click="InstallButton_Click"
                             FontSize="16"
-                            Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}">
+                            Foreground="White">
                             <SplitButton.Flyout>
                                 <MenuFlyout x:Name="InstallButtonFlyout" FlyoutBase.ShouldConstrainToRootBounds="True" />
                             </SplitButton.Flyout>

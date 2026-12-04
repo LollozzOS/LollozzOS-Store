@@ -8,6 +8,11 @@ on:
         required: true
         default: "1.0.0.0"
         type: string
+      notes:
+        description: "Novità (mostrate nel pop-up di aggiornamento)"
+        required: false
+        default: ""
+        type: string
 
 jobs:
   prepare:
@@ -150,8 +155,6 @@ jobs:
           draft: false
           make_latest: true
           prerelease: ${{ needs.prepare.outputs.release_version != needs.prepare.outputs.numeric_version }}
-          body: |
-            LollozzOS Store ${{ needs.prepare.outputs.release_tag }} per Windows x64 (self-contained: non serve installare runtime).
-            Estrai lo zip e avvia LollozzOSStore.exe.
+          body: ${{ github.event.inputs.notes }}
           files: |
             ./artifacts/*-self-contained.zip

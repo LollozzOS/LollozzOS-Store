@@ -15,6 +15,8 @@ public class PageService : IPageService
 
     public PageService()
     {
+        Configure<HomeViewModel, HomePage>();
+        Configure<LibraryViewModel, LibraryPage>();
         Configure<MainViewModel, MainPage>();
         Configure<AppViewModel, AppPage>();
         Configure<BundlesViewModel, BundlesPage>();

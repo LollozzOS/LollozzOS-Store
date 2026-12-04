@@ -69,15 +69,18 @@ public class NavigationViewService : INavigationViewService
 
             if (selectedItem?.GetValue(NavigationHelper.NavigateToProperty) is string pageKey)
             {
+                var parameter = selectedItem.GetValue(NavigationHelper.NavigateParameterProperty) as string;
+
                 // For MainViewModel, reset cache and clear back stack directly
                 if (pageKey.Contains("MainViewModel"))
                 {
                     App.GetService<MainViewModel>().HasCachedResults = false;
-                    _navigationService.Frame?.Navigate(_pageService.GetPageType(pageKey));
+                    _navigationService.Frame?.Navigate(_pageService.GetPageType(pageKey), parameter);
+                    return;
                 }
 
                 // Navigate to the page
-                _navigationService.NavigateTo(pageKey);
+                _navigationService.NavigateTo(pageKey, parameter);
             }
         }
     }

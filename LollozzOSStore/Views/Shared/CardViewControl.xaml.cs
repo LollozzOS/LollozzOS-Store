@@ -172,6 +172,13 @@ public sealed partial class CardViewControl : UserControl
     #endregion
 
     #region Event Handlers
+    // (LollozzOS) entrata a cascata solo per le prime schede (non durante lo scorrimento lungo)
+    private void CardRepeater_ElementPrepared(ItemsRepeater sender, ItemsRepeaterElementPreparedEventArgs args)
+    {
+        if (args.Index < 28)
+            LzAnimations.Entrance(args.Element, args.Index);
+    }
+
     private void Element_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
         // Ensure compositor is initialized

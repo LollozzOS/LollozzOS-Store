@@ -44,6 +44,12 @@
       <Color x:Key="SystemAccentColorDark1">#FF7E42F0</Color>
       <Color x:Key="SystemAccentColorDark2">#FF6629D6</Color>
       <Color x:Key="SystemAccentColorDark3">#FF4E18AE</Color>
+      <!-- (LollozzOS) pulsante principale a sfumatura viola e bordo schede al passaggio -->
+      <LinearGradientBrush x:Key="LzInstallBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#FFA15CFF" />
+        <GradientStop Offset="1" Color="#FF6A1EE6" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="LzCardHoverBorderBrush" Color="#FF7B4AE0" />
       <helper:HideElementConverter x:Key="HideElementConverter" />
       <helper:OneDecimalPlaceConverter x:Key="OneDecimalPlaceConverter" />
       <helper:ProgressToPercentTextConverter x:Key="ProgressToPercentTextConverter" />

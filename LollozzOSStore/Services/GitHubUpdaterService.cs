@@ -42,6 +42,9 @@ public sealed class GitHubUpdaterService
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
             ?.InformationalVersion ?? string.Empty;
         var isCurrentPreRelease = IsPreRelease(informationalVersion);
+        var notes = root.TryGetProperty("body", out var bodyProp) && bodyProp.ValueKind == JsonValueKind.String
+            ? bodyProp.GetString()
+            : null;
 
         return new GitHubReleaseInfo(
             tagName,
@@ -50,7 +53,8 @@ public sealed class GitHubUpdaterService
             releaseAsset.Value.name,
             releaseAsset.Value.downloadUrl,
             isPreRelease,
-            isCurrentPreRelease
+            isCurrentPreRelease,
+            notes
         );
     }
 
@@ -290,7 +294,8 @@ public sealed record GitHubReleaseInfo(
     string AssetName,
     string DownloadUrl,
     bool IsPreRelease = false,
-    bool IsCurrentPreRelease = false
+    bool IsCurrentPreRelease = false,
+    string? Notes = null
 )
 {
     /// <summary>

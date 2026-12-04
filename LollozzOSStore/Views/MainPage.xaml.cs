@@ -61,6 +61,19 @@ public sealed partial class MainPage : Page, IViewModelPage<MainViewModel>
     {
         base.OnNavigatedTo(e);
 
+        // (LollozzOS) "filtro:media:categoria" arriva dalla Home o dalle voci App/Giochi
+        if (e.Parameter is string p && p.StartsWith("filtro:", StringComparison.Ordinal))
+        {
+            var parts = p.Split(':');
+            if (parts.Length == 3 && int.TryParse(parts[1], out var f1) && int.TryParse(parts[2], out var f2))
+            {
+                CardView.SelectedFilterIndex1 = f1;
+                CardView.SelectedFilterIndex2 = f2;
+                await CardView.ApplyFilters();
+                return;
+            }
+        }
+
         // Check if we have cached results to restore
         if (ViewModel.HasCachedResults)
         {
