@@ -951,4 +951,16 @@ You can enable it by turning on Developer Mode in Windows Settings.</value>
   <data name="InstallationsPage_InstallDependenciesSeparately.Content" xml:space="preserve">
     <value>Install dependencies separately</value>
   </data>
+  <data name="AppPage_Btn_Installing" xml:space="preserve">
+    <value>Installing…</value>
+  </data>
+  <data name="Install_Error_RequiresEdge" xml:space="preserve">
+    <value>This app is a website that only runs inside Microsoft Edge, which LollozzOS does not include. Use it from your browser instead.</value>
+  </data>
+  <data name="Status_Installed" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Status_Downloaded" xml:space="preserve">
+    <value>Downloaded</value>
+  </data>
 </root>

@@ -17,7 +17,7 @@ public sealed partial class MainWindow : WindowEx
         MinWidth = 500;
         MinHeight = 500;
         PersistenceId = "MainWindow";
-        SystemBackdrop = new MicaBackdrop();
+        // (LollozzOS) niente Mica: sfondo nero OLED pieno dal tema (LzWindowBackground)
 
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets/LollozzOSStore.ico"));
         Content = null;

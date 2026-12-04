@@ -951,4 +951,16 @@ Puoi attivarla nelle Impostazioni di Windows.</value>
   <data name="InstallationsPage_InstallDependenciesSeparately.Content" xml:space="preserve">
     <value>Installa dipendenze separatamente</value>
   </data>
+  <data name="AppPage_Btn_Installing" xml:space="preserve">
+    <value>Installazione…</value>
+  </data>
+  <data name="Install_Error_RequiresEdge" xml:space="preserve">
+    <value>Questa app è un sito web che funziona solo dentro Microsoft Edge, che LollozzOS non include. Usala direttamente dal browser: è la stessa cosa e non appesantisce il sistema.</value>
+  </data>
+  <data name="Status_Installed" xml:space="preserve">
+    <value>Installato</value>
+  </data>
+  <data name="Status_Downloaded" xml:space="preserve">
+    <value>Scaricato</value>
+  </data>
 </root>

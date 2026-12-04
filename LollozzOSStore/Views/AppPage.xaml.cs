@@ -56,6 +56,7 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
         "Open" => "AppPage_Btn_Open".GetLocalized(),
         "Retry" => "AppPage_Btn_Retry".GetLocalized(),
         "Download" => "AppPage_Btn_Download".GetLocalized(),
+        "Installing" => "AppPage_Btn_Installing".GetLocalized(),
         _ => key,
     };
 
@@ -77,6 +78,74 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
         InitializeComponent();
         UpdateService = new UIUpdateService(this.DispatcherQueue);
         InstallButtonFlyout.Opening += OnInstallButtonFlyoutOpening;
+        Loaded += (_, _) => App.MainWindow.Activated += OnMainWindowActivated;
+        Unloaded += (_, _) => App.MainWindow.Activated -= OnMainWindowActivated;
+    }
+
+    // (LollozzOS) Ricalcola il pulsante Installa/Apri quando si torna sulla finestra:
+    // copre installazioni o disinstallazioni fatte fuori dallo Store.
+    private void OnMainWindowActivated(object sender, Microsoft.UI.Xaml.WindowActivatedEventArgs args)
+    {
+        if (args.WindowActivationState == Microsoft.UI.Xaml.WindowActivationState.Deactivated)
+            return;
+        if (_navigatedAway || _currentProductInfo == null || _isMonitoringUnpackagedInstall)
+            return;
+        if (DownloadManagerService.Instance.HasActiveDownload(_currentProductInfo.ProductId))
+            return;
+        UpdateInstallButtonState();
+    }
+
+    private bool _isMonitoringUnpackagedInstall;
+
+    // (LollozzOS) Dopo l'avvio di un installer .exe/.msi aspetta che l'app compaia davvero
+    // tra i programmi installati, poi aggiorna il pulsante (Apri). Prima lo Store segnava
+    // "Completato" e lasciava "Installa" anche a installazione finita.
+    private async Task MonitorUnpackagedInstallAsync(Process? installerProcess)
+    {
+        var product = _currentProductInfo;
+        if (product == null)
+            return;
+
+        _isMonitoringUnpackagedInstall = true;
+        SetInstallButtonState(content: "Installing", enabled: false, showProgress: false);
+        try
+        {
+            var start = DateTime.UtcNow;
+            DateTime? exitedAt = null;
+            while (DateTime.UtcNow - start < TimeSpan.FromMinutes(20))
+            {
+                await Task.Delay(2000);
+                if (_navigatedAway || !ReferenceEquals(product, _currentProductInfo))
+                    return;
+                if (IsUnpackagedInstalled(product))
+                    break;
+                try
+                {
+                    if (installerProcess != null && exitedAt == null && installerProcess.HasExited)
+                        exitedAt = DateTime.UtcNow;
+                }
+                catch
+                {
+                    exitedAt ??= DateTime.UtcNow;
+                }
+                // Installer chiuso e app ancora assente dopo 30 s: installazione annullata o non riuscita.
+                if (exitedAt != null && DateTime.UtcNow - exitedAt.Value > TimeSpan.FromSeconds(30))
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Monitor installazione esterna non riuscito");
+        }
+        finally
+        {
+            _isMonitoringUnpackagedInstall = false;
+            if (!_navigatedAway && ReferenceEquals(product, _currentProductInfo))
+            {
+                _overrideAction = null;
+                UpdateInstallButtonState();
+            }
+        }
     }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -292,6 +361,8 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
     private void UpdateInstallButtonState()
     {
         if (_currentProductInfo == null)
+            return;
+        if (_isMonitoringUnpackagedInstall)
             return;
 
         var productId = _currentProductInfo.ProductId;
@@ -1556,7 +1627,7 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
 
         try
         {
-            Process.Start(
+            var installerProcess = Process.Start(
                 new ProcessStartInfo
                 {
                     FileName = installerPath,
@@ -1565,6 +1636,7 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
                         Path.GetDirectoryName(installerPath) ?? Environment.CurrentDirectory,
                 }
             );
+            _ = MonitorUnpackagedInstallAsync(installerProcess);
             return true;
         }
         catch (Exception ex)

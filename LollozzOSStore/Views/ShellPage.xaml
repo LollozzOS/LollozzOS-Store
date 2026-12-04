@@ -8,7 +8,8 @@
     xmlns:i="using:Microsoft.Xaml.Interactivity"
     xmlns:local="using:LollozzOSStore.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:models="using:StoreListings.Library">
+    xmlns:models="using:StoreListings.Library"
+    Background="{ThemeResource LzWindowBackground}">
     <Page.Resources>
         <ResourceDictionary>
             <helpers:StringToUriConverter x:Key="StringToUriConverter" />

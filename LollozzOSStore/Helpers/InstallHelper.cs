@@ -143,6 +143,13 @@ public static partial class InstallHelper
         const int ERROR_PACKAGE_NOT_FOUND = unchecked((int)0x80073CFA);
         const int ERROR_DEPLOYMENT_FAILURE = unchecked((int)0x80073CF9);
         const int ERROR_PACKAGE_RESTRICTED = unchecked((int)0x80073CFF);
+        const int ERROR_INSTALL_DEPENDENCY_NOT_FOUND = unchecked((int)0x80073D31);
+
+        // (LollozzOS) App web che girano dentro Microsoft Edge (es. Instagram, TikTok):
+        // LollozzOS non include Edge, quindi Windows rifiuta il pacchetto.
+        if (hresult == ERROR_INSTALL_DEPENDENCY_NOT_FOUND
+            && message?.Contains("Microsoft.MicrosoftEdge", StringComparison.OrdinalIgnoreCase) == true)
+            return "Install_Error_RequiresEdge".GetLocalized();
 
         return hresult switch
         {

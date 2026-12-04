@@ -345,7 +345,10 @@ public partial class DownloadItem : INotifyPropertyChanged
             DownloadStatus.Installing => !string.IsNullOrWhiteSpace(StatusTextOverride)
                 ? StatusTextOverride
                 : "Status_Installing".GetLocalized(),
-            DownloadStatus.Completed => "Status_Completed".GetLocalized(),
+            // (LollozzOS) distingue "Installato" da "Scaricato" (solo download o installer esterno)
+            DownloadStatus.Completed => WasDownloadOnly || InstallerType == InstallerType.Unpackaged
+                ? "Status_Downloaded".GetLocalized()
+                : "Status_Installed".GetLocalized(),
             DownloadStatus.Cancelling => !string.IsNullOrWhiteSpace(StatusTextOverride)
                 ? StatusTextOverride
                 : "Status_Cancelling".GetLocalized(),

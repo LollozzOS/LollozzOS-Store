@@ -13,6 +13,29 @@
         <ResourceDictionary Source="/Styles/TextBlock.xaml" />
         <ResourceDictionary Source="/Styles/MenuFlyoutItemStyles.xaml" />
       </ResourceDictionary.MergedDictionaries>
+      <!-- (LollozzOS) tema nero OLED con riflessi viola, come le altre app LollozzOS -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="LzWindowBackground" Color="#FF090909" />
+          <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF090909" />
+          <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF090909" />
+          <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#FF090909" />
+          <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#FF0E0D12" />
+          <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FF1E1A28" />
+          <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF15131B" />
+          <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF121017" />
+          <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF241E31" />
+          <SolidColorBrush x:Key="ContentDialogBackground" Color="#FF111016" />
+          <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="#FF111016" />
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#FF111016" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="LzWindowBackground" Color="#FFF3F3F3" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+          <SolidColorBrush x:Key="LzWindowBackground" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
       <!-- (LollozzOS) accento viola del tema LollozzOS -->
       <Color x:Key="SystemAccentColor">#FF965AFF</Color>
       <Color x:Key="SystemAccentColorLight1">#FFA874FF</Color>
