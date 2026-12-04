@@ -115,12 +115,13 @@ public sealed partial class CategoriesPage : Page, IViewModelPage<CategoriesView
             RadiusX = 17,
             RadiusY = 17,
         });
-        grid.Children.Add(new Border
+        grid.Children.Add(new Microsoft.UI.Xaml.Shapes.Rectangle
         {
             Name = "LzHoverRing",
-            BorderBrush = (Brush)Application.Current.Resources["LzHoverRingBrush"],
-            BorderThickness = new Thickness(2),
-            CornerRadius = new CornerRadius(17),
+            Stroke = (Brush)Application.Current.Resources["LzHoverRingBrush"],
+            StrokeThickness = 2,
+            RadiusX = 17,
+            RadiusY = 17,
             IsHitTestVisible = false,
             Opacity = 0,
         });

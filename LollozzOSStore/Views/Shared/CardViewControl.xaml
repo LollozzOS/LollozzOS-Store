@@ -100,7 +100,7 @@
             </StackPanel>
             <!--  (LollozzOS) alone + bordo viola che pulsano al passaggio del mouse  -->
             <Rectangle x:Name="LzHoverGlow" Grid.RowSpan="2" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="15" RadiusY="15" />
-            <Border x:Name="LzHoverRing" Grid.RowSpan="2" BorderBrush="{StaticResource LzHoverRingBrush}" BorderThickness="2" CornerRadius="15" IsHitTestVisible="False" Opacity="0" />
+            <Rectangle x:Name="LzHoverRing" Grid.RowSpan="2" Stroke="{StaticResource LzHoverRingBrush}" StrokeThickness="2" RadiusX="15" RadiusY="15" IsHitTestVisible="False" Opacity="0" />
           </Grid>
         </ItemContainer>
       </DataTemplate>

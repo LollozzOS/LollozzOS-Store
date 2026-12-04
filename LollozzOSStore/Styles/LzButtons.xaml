@@ -16,34 +16,45 @@
 
     <ControlTemplate x:Key="LzButtonTemplate" TargetType="Button">
         <Grid x:Name="LzRoot">
-            <!--  alone esterno  -->
-            <Border
+            <!--  alone esterno, colore del tipo di pulsante  -->
+            <Rectangle
                 x:Name="LzHoverGlow"
-                Margin="-4"
-                BorderBrush="#4D965AFF"
-                BorderThickness="4"
-                CornerRadius="{TemplateBinding CornerRadius}"
+                Margin="-5"
                 IsHitTestVisible="False"
-                Opacity="0" />
-            <Border
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="#55965AFF"
+                StrokeThickness="5" />
+            <!--  pillola piena: Rectangle con raggio enorme = estremità sempre semicircolari, mai punte  -->
+            <Rectangle
                 x:Name="LzBg"
-                Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{TemplateBinding CornerRadius}" />
-            <Border
+                Fill="{TemplateBinding Background}"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="{TemplateBinding BorderBrush}"
+                StrokeThickness="1" />
+            <Rectangle
                 x:Name="LzLight"
-                Background="#16FFFFFF"
-                CornerRadius="{TemplateBinding CornerRadius}"
+                Fill="#16FFFFFF"
                 IsHitTestVisible="False"
-                Opacity="0" />
-            <Border
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999" />
+            <Rectangle
                 x:Name="LzHoverRing"
-                BorderBrush="{StaticResource LzBtnRingBrush}"
-                BorderThickness="2"
-                CornerRadius="{TemplateBinding CornerRadius}"
                 IsHitTestVisible="False"
-                Opacity="0" />
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                StrokeThickness="2">
+                <Rectangle.Stroke>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FFD0A8FF" />
+                        <GradientStop Offset="1" Color="#FF7A33F0" />
+                    </LinearGradientBrush>
+                </Rectangle.Stroke>
+            </Rectangle>
             <ContentPresenter
                 x:Name="ContentPresenter"
                 Padding="{TemplateBinding Padding}"
@@ -60,27 +71,13 @@
                     <VisualState x:Name="Normal" />
                     <VisualState x:Name="PointerOver">
                         <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="LzLight" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
-                            <DoubleAnimation
-                                AutoReverse="True"
-                                RepeatBehavior="Forever"
-                                Storyboard.TargetName="LzHoverRing"
-                                Storyboard.TargetProperty="Opacity"
-                                From="1"
-                                To="0.35"
-                                Duration="0:0:0.85">
+                            <DoubleAnimation Storyboard.TargetName="LzLight" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverRing" Storyboard.TargetProperty="Opacity" From="1" To="0.35" Duration="0:0:0.85">
                                 <DoubleAnimation.EasingFunction>
                                     <SineEase EasingMode="EaseInOut" />
                                 </DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation
-                                AutoReverse="True"
-                                RepeatBehavior="Forever"
-                                Storyboard.TargetName="LzHoverGlow"
-                                Storyboard.TargetProperty="Opacity"
-                                From="1"
-                                To="0.3"
-                                Duration="0:0:0.85">
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverGlow" Storyboard.TargetProperty="Opacity" From="1" To="0.25" Duration="0:0:0.85">
                                 <DoubleAnimation.EasingFunction>
                                     <SineEase EasingMode="EaseInOut" />
                                 </DoubleAnimation.EasingFunction>
@@ -90,7 +87,272 @@
                     <VisualState x:Name="Pressed">
                         <VisualState.Setters>
                             <Setter Target="LzHoverRing.Opacity" Value="1" />
-                            <Setter Target="LzLight.Opacity" Value="0.5" />
+                            <Setter Target="LzHoverGlow.Opacity" Value="1" />
+                            <Setter Target="LzLight.Opacity" Value="0.6" />
+                            <Setter Target="LzRoot.Opacity" Value="0.88" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Target="LzRoot.Opacity" Value="0.42" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="LzPrimaryButtonTemplate" TargetType="Button">
+        <Grid x:Name="LzRoot">
+            <!--  alone esterno, colore del tipo di pulsante  -->
+            <Rectangle
+                x:Name="LzHoverGlow"
+                Margin="-5"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="#77B07CFF"
+                StrokeThickness="5" />
+            <!--  pillola piena: Rectangle con raggio enorme = estremità sempre semicircolari, mai punte  -->
+            <Rectangle
+                x:Name="LzBg"
+                Fill="{TemplateBinding Background}"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="{TemplateBinding BorderBrush}"
+                StrokeThickness="1" />
+            <Rectangle
+                x:Name="LzLight"
+                Fill="#26FFFFFF"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999" />
+            <Rectangle
+                x:Name="LzHoverRing"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                StrokeThickness="2">
+                <Rectangle.Stroke>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FFF1E6FF" />
+                        <GradientStop Offset="1" Color="#FFB98AFF" />
+                    </LinearGradientBrush>
+                </Rectangle.Stroke>
+            </Rectangle>
+            <ContentPresenter
+                x:Name="ContentPresenter"
+                Padding="{TemplateBinding Padding}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                Content="{TemplateBinding Content}"
+                ContentTemplate="{TemplateBinding ContentTemplate}"
+                ContentTransitions="{TemplateBinding ContentTransitions}"
+                FontSize="{TemplateBinding FontSize}"
+                FontWeight="{TemplateBinding FontWeight}"
+                Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="LzLight" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverRing" Storyboard.TargetProperty="Opacity" From="1" To="0.35" Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverGlow" Storyboard.TargetProperty="Opacity" From="1" To="0.25" Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Target="LzHoverRing.Opacity" Value="1" />
+                            <Setter Target="LzHoverGlow.Opacity" Value="1" />
+                            <Setter Target="LzLight.Opacity" Value="0.6" />
+                            <Setter Target="LzRoot.Opacity" Value="0.88" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Target="LzRoot.Opacity" Value="0.42" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="LzDangerButtonTemplate" TargetType="Button">
+        <Grid x:Name="LzRoot">
+            <!--  alone esterno, colore del tipo di pulsante  -->
+            <Rectangle
+                x:Name="LzHoverGlow"
+                Margin="-5"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="#55FF5C7A"
+                StrokeThickness="5" />
+            <!--  pillola piena: Rectangle con raggio enorme = estremità sempre semicircolari, mai punte  -->
+            <Rectangle
+                x:Name="LzBg"
+                Fill="{TemplateBinding Background}"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="{TemplateBinding BorderBrush}"
+                StrokeThickness="1" />
+            <Rectangle
+                x:Name="LzLight"
+                Fill="#18FF8FA3"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999" />
+            <Rectangle
+                x:Name="LzHoverRing"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                StrokeThickness="2">
+                <Rectangle.Stroke>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FFFFB3C0" />
+                        <GradientStop Offset="1" Color="#FFE0435E" />
+                    </LinearGradientBrush>
+                </Rectangle.Stroke>
+            </Rectangle>
+            <ContentPresenter
+                x:Name="ContentPresenter"
+                Padding="{TemplateBinding Padding}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                Content="{TemplateBinding Content}"
+                ContentTemplate="{TemplateBinding ContentTemplate}"
+                ContentTransitions="{TemplateBinding ContentTransitions}"
+                FontSize="{TemplateBinding FontSize}"
+                FontWeight="{TemplateBinding FontWeight}"
+                Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="LzLight" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverRing" Storyboard.TargetProperty="Opacity" From="1" To="0.35" Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverGlow" Storyboard.TargetProperty="Opacity" From="1" To="0.25" Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Target="LzHoverRing.Opacity" Value="1" />
+                            <Setter Target="LzHoverGlow.Opacity" Value="1" />
+                            <Setter Target="LzLight.Opacity" Value="0.6" />
+                            <Setter Target="LzRoot.Opacity" Value="0.88" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Target="LzRoot.Opacity" Value="0.42" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="LzWhiteButtonTemplate" TargetType="Button">
+        <Grid x:Name="LzRoot">
+            <!--  alone esterno, colore del tipo di pulsante  -->
+            <Rectangle
+                x:Name="LzHoverGlow"
+                Margin="-5"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="#77FFFFFF"
+                StrokeThickness="5" />
+            <!--  pillola piena: Rectangle con raggio enorme = estremità sempre semicircolari, mai punte  -->
+            <Rectangle
+                x:Name="LzBg"
+                Fill="{TemplateBinding Background}"
+                RadiusX="999"
+                RadiusY="999"
+                Stroke="{TemplateBinding BorderBrush}"
+                StrokeThickness="1" />
+            <Rectangle
+                x:Name="LzLight"
+                Fill="#14000000"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999" />
+            <Rectangle
+                x:Name="LzHoverRing"
+                IsHitTestVisible="False"
+                Opacity="0"
+                RadiusX="999"
+                RadiusY="999"
+                StrokeThickness="2">
+                <Rectangle.Stroke>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#FFFFFFFF" />
+                        <GradientStop Offset="1" Color="#FFC9B2FF" />
+                    </LinearGradientBrush>
+                </Rectangle.Stroke>
+            </Rectangle>
+            <ContentPresenter
+                x:Name="ContentPresenter"
+                Padding="{TemplateBinding Padding}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                Content="{TemplateBinding Content}"
+                ContentTemplate="{TemplateBinding ContentTemplate}"
+                ContentTransitions="{TemplateBinding ContentTransitions}"
+                FontSize="{TemplateBinding FontSize}"
+                FontWeight="{TemplateBinding FontWeight}"
+                Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="LzLight" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverRing" Storyboard.TargetProperty="Opacity" From="1" To="0.35" Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation AutoReverse="True" RepeatBehavior="Forever" Storyboard.TargetName="LzHoverGlow" Storyboard.TargetProperty="Opacity" From="1" To="0.25" Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Target="LzHoverRing.Opacity" Value="1" />
+                            <Setter Target="LzHoverGlow.Opacity" Value="1" />
+                            <Setter Target="LzLight.Opacity" Value="0.6" />
                             <Setter Target="LzRoot.Opacity" Value="0.88" />
                         </VisualState.Setters>
                     </VisualState>
@@ -125,7 +387,9 @@
     <Style BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button" />
 
     <Style x:Key="LzPrimaryButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Template" Value="{StaticResource LzPrimaryButtonTemplate}" />
         <Setter Property="Background" Value="{StaticResource LzPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Foreground" Value="White" />
     </Style>
@@ -133,12 +397,15 @@
     <Style x:Key="AccentButtonStyle" BasedOn="{StaticResource LzPrimaryButtonStyle}" TargetType="Button" />
 
     <Style x:Key="LzDangerButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Template" Value="{StaticResource LzDangerButtonTemplate}" />
         <Setter Property="Foreground" Value="#FFFF8FA3" />
         <Setter Property="BorderBrush" Value="#FF4A2030" />
     </Style>
 
     <Style x:Key="LzWhiteButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Template" Value="{StaticResource LzWhiteButtonTemplate}" />
         <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Foreground" Value="#FF2A0C63" />
         <Setter Property="MinHeight" Value="44" />
@@ -156,6 +423,7 @@
     <!--  pulsanti trasparenti (icone nelle liste): stessa forma, senza fondo  -->
     <Style x:Key="LzGhostButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
         <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="32" />
         <Setter Property="Padding" Value="10,6" />
@@ -166,6 +434,7 @@
     <!--  selettori a pillola (App / Giochi, Installate / Cronologia)  -->
     <Style x:Key="LzSegmentButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
         <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="34" />
         <Setter Property="Padding" Value="20,0" />
@@ -184,7 +453,6 @@
     <!--  Installa (con freccia delle opzioni) in un'unica pillola  -->
     <ControlTemplate x:Key="LzSplitPartTemplate" TargetType="Button">
         <Grid x:Name="LzPartRoot" Background="Transparent">
-            <Border x:Name="LzPartLight" Background="#1CFFFFFF" Opacity="0" />
             <ContentPresenter
                 x:Name="ContentPresenter"
                 Padding="{TemplateBinding Padding}"
@@ -198,14 +466,10 @@
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup x:Name="CommonStates">
                     <VisualState x:Name="Normal" />
-                    <VisualState x:Name="PointerOver">
-                        <VisualState.Setters>
-                            <Setter Target="LzPartLight.Opacity" Value="1" />
-                        </VisualState.Setters>
-                    </VisualState>
+                    <VisualState x:Name="PointerOver" />
                     <VisualState x:Name="Pressed">
                         <VisualState.Setters>
-                            <Setter Target="LzPartLight.Opacity" Value="0.6" />
+                            <Setter Target="LzPartRoot.Opacity" Value="0.8" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Disabled">
@@ -230,59 +494,47 @@
             <Setter.Value>
                 <ControlTemplate TargetType="SplitButton">
                     <Grid>
-                        <Border
-                            x:Name="LzHoverGlow"
-                            Margin="-4"
-                            BorderBrush="#4D965AFF"
-                            BorderThickness="4"
-                            CornerRadius="26"
-                            IsHitTestVisible="False"
-                            Opacity="0" />
-                        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="44" />
-                                </Grid.ColumnDefinitions>
-                                <Button
-                                    x:Name="PrimaryButton"
-                                    Padding="{TemplateBinding Padding}"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch"
-                                    Content="{TemplateBinding Content}"
-                                    ContentTemplate="{TemplateBinding ContentTemplate}"
-                                    FontSize="{TemplateBinding FontSize}"
-                                    FontWeight="{TemplateBinding FontWeight}"
-                                    Foreground="{TemplateBinding Foreground}"
-                                    IsTabStop="False"
-                                    Template="{StaticResource LzSplitPartTemplate}" />
-                                <Rectangle
-                                    Grid.Column="1"
-                                    Width="1"
-                                    Height="22"
-                                    VerticalAlignment="Center"
-                                    Fill="#59FFFFFF" />
-                                <Button
-                                    x:Name="SecondaryButton"
-                                    Grid.Column="2"
-                                    Padding="0"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch"
-                                    Foreground="{TemplateBinding Foreground}"
-                                    IsTabStop="False"
-                                    Template="{StaticResource LzSplitPartTemplate}">
-                                    <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="11" Glyph="&#xE70D;" />
-                                </Button>
-                            </Grid>
-                        </Border>
-                        <Border
-                            x:Name="LzHoverRing"
-                            BorderBrush="{StaticResource LzBtnRingBrush}"
-                            BorderThickness="2"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            IsHitTestVisible="False"
-                            Opacity="0" />
+                        <Rectangle x:Name="LzHoverGlow" Margin="-5" IsHitTestVisible="False" Opacity="0" RadiusX="999" RadiusY="999" Stroke="#77B07CFF" StrokeThickness="5" />
+                        <Rectangle Fill="{TemplateBinding Background}" RadiusX="999" RadiusY="999" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="46" />
+                            </Grid.ColumnDefinitions>
+                            <Button
+                                x:Name="PrimaryButton"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                FontSize="{TemplateBinding FontSize}"
+                                FontWeight="{TemplateBinding FontWeight}"
+                                Foreground="{TemplateBinding Foreground}"
+                                IsTabStop="False"
+                                Template="{StaticResource LzSplitPartTemplate}" />
+                            <Rectangle Grid.Column="1" Width="1" Height="22" VerticalAlignment="Center" Fill="#59FFFFFF" />
+                            <Button
+                                x:Name="SecondaryButton"
+                                Grid.Column="2"
+                                Padding="0,0,6,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Foreground="{TemplateBinding Foreground}"
+                                IsTabStop="False"
+                                Template="{StaticResource LzSplitPartTemplate}">
+                                <FontIcon FontFamily="Segoe Fluent Icons,Segoe MDL2 Assets" FontSize="11" Glyph="&#xE70D;" />
+                            </Button>
+                        </Grid>
+                        <Rectangle x:Name="LzHoverRing" IsHitTestVisible="False" Opacity="0" RadiusX="999" RadiusY="999" StrokeThickness="2">
+                            <Rectangle.Stroke>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0" Color="#FFF1E6FF" />
+                                    <GradientStop Offset="1" Color="#FFB98AFF" />
+                                </LinearGradientBrush>
+                            </Rectangle.Stroke>
+                        </Rectangle>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

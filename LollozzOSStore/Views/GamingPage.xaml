@@ -51,7 +51,7 @@
                     Tag="{x:Bind}"
                     Visibility="{x:Bind InstallVisibility, Mode=OneWay}" />
                 <Rectangle x:Name="LzHoverGlow" Grid.ColumnSpan="3" Margin="-14" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="15" RadiusY="15" />
-                <Border x:Name="LzHoverRing" Grid.ColumnSpan="3" Margin="-14" BorderBrush="{StaticResource LzHoverRingBrush}" BorderThickness="2" CornerRadius="15" IsHitTestVisible="False" Opacity="0" />
+                <Rectangle x:Name="LzHoverRing" Grid.ColumnSpan="3" Margin="-14" Stroke="{StaticResource LzHoverRingBrush}" StrokeThickness="2" RadiusX="15" RadiusY="15" IsHitTestVisible="False" Opacity="0" />
             </Grid>
         </DataTemplate>
     </Page.Resources>

@@ -124,7 +124,7 @@
                                     Tag="{x:Bind}" />
                             </StackPanel>
                             <Rectangle x:Name="LzHoverGlow" Grid.ColumnSpan="3" Margin="-14" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="13" RadiusY="13" />
-                            <Border x:Name="LzHoverRing" Grid.ColumnSpan="3" Margin="-14" BorderBrush="{StaticResource LzHoverRingBrush}" BorderThickness="2" CornerRadius="13" IsHitTestVisible="False" Opacity="0" />
+                            <Rectangle x:Name="LzHoverRing" Grid.ColumnSpan="3" Margin="-14" Stroke="{StaticResource LzHoverRingBrush}" StrokeThickness="2" RadiusX="13" RadiusY="13" IsHitTestVisible="False" Opacity="0" />
                         </Grid>
                     </DataTemplate>
                 </ItemsRepeater.ItemTemplate>

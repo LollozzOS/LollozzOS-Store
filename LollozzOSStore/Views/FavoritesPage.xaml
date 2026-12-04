@@ -108,7 +108,7 @@
                                     Glyph="&#xEB52;" />
                             </Button>
                             <Rectangle x:Name="LzHoverGlow" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="15" RadiusY="15" />
-                            <Border x:Name="LzHoverRing" BorderBrush="{StaticResource LzHoverRingBrush}" BorderThickness="2" CornerRadius="15" IsHitTestVisible="False" Opacity="0" />
+                            <Rectangle x:Name="LzHoverRing" Stroke="{StaticResource LzHoverRingBrush}" StrokeThickness="2" RadiusX="15" RadiusY="15" IsHitTestVisible="False" Opacity="0" />
                         </Grid>
                     </DataTemplate>
                 </ItemsRepeater.ItemTemplate>
