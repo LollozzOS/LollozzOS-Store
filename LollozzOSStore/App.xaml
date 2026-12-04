@@ -50,6 +50,32 @@
         <GradientStop Offset="1" Color="#FF6A1EE6" />
       </LinearGradientBrush>
       <SolidColorBrush x:Key="LzCardHoverBorderBrush" Color="#FF7B4AE0" />
+      <!-- (LollozzOS) finestre di dialogo nitide: fondo scuro pieno, bordo viola, pulsante principale a sfumatura -->
+      <Style x:Key="LzDialogPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource LzInstallBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="38" />
+      </Style>
+      <Style x:Key="LzDialogCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="#FF1D1928" />
+        <Setter Property="Foreground" Value="#FFE6E0F2" />
+        <Setter Property="BorderBrush" Value="#FF2E2642" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="MinHeight" Value="38" />
+      </Style>
+      <Style TargetType="ContentDialog" BasedOn="{StaticResource DefaultContentDialogStyle}">
+        <Setter Property="Background" Value="#FF121018" />
+        <Setter Property="Foreground" Value="#FFF2F0F7" />
+        <Setter Property="BorderBrush" Value="#FF3A2A5C" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="PrimaryButtonStyle" Value="{StaticResource LzDialogPrimaryButtonStyle}" />
+        <Setter Property="CloseButtonStyle" Value="{StaticResource LzDialogCloseButtonStyle}" />
+        <Setter Property="SecondaryButtonStyle" Value="{StaticResource LzDialogCloseButtonStyle}" />
+      </Style>
       <helper:HideElementConverter x:Key="HideElementConverter" />
       <helper:OneDecimalPlaceConverter x:Key="OneDecimalPlaceConverter" />
       <helper:ProgressToPercentTextConverter x:Key="ProgressToPercentTextConverter" />

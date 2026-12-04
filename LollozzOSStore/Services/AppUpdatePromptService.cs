@@ -60,6 +60,7 @@ public sealed partial class AppUpdatePromptService
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = xamlRoot,
         };
+        ApplyLzDialogStyle(dialog);
 
         using var statusAnimation = new StatusAnimationController(
             dialogContent,
@@ -93,18 +94,21 @@ public sealed partial class AppUpdatePromptService
         void SetUpdateAvailableState(GitHubReleaseInfo release)
         {
             var latestLabel = release.LatestVersion?.ToString() ?? release.TagName;
-            dialog.Title = "Settings_UpdaterConfirmTitle".GetLocalized();
-            statusAnimation.Stop(
-                "Settings_UpdaterConfirmContent".GetLocalizedFormat(latestLabel)
-            );
+            dialog.Title = BuildUpdateHeader(latestLabel, release.CurrentVersion?.ToString());
+            var manualMessage = "Settings_UpdaterConfirmContent".GetLocalizedFormat(latestLabel);
+            if (!string.IsNullOrWhiteSpace(release.Notes))
+            {
+                manualMessage += "\n\n" + release.Notes.Trim();
+            }
+            statusAnimation.Stop(manualMessage);
 
             SetStartupPreferenceVisibility(checkOnStartup, isVisible: true);
             ResetProgressUi(progressBar, progressText);
             SetDialogButtons(
                 dialog,
-                primaryText: "Settings_UpdaterConfirmPrimary".GetLocalized(),
+                primaryText: "Update_InstallNow".GetLocalized(),
                 isPrimaryEnabled: true,
-                closeText: closeLabel
+                closeText: "Update_Later".GetLocalized()
             );
         }
 
@@ -454,6 +458,7 @@ public sealed partial class AppUpdatePromptService
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = xamlRoot,
         };
+        ApplyLzDialogStyle(dialog);
 
         using var statusAnimation = new StatusAnimationController(
             dialogContent,
@@ -652,6 +657,34 @@ public sealed partial class AppUpdatePromptService
     {
         var enabled = checkOnStartup.IsChecked != false;
         await _localSettingsService.SaveSettingAsync(CheckUpdatesOnStartupKey, enabled);
+    }
+
+    // (LollozzOS) finestra piena e scura (niente trasparenza sbiadita), pulsante principale viola
+    private static void ApplyLzDialogStyle(ContentDialog dialog)
+    {
+        dialog.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x12, 0x10, 0x18));
+        dialog.BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x3A, 0x2A, 0x5C));
+        dialog.BorderThickness = new Thickness(1);
+        dialog.CornerRadius = new CornerRadius(18);
+        dialog.RequestedTheme = ElementTheme.Dark;
+
+        var primary = new Style(typeof(Button));
+        primary.Setters.Add(new Setter(Control.BackgroundProperty, Application.Current.Resources["LzInstallBrush"]));
+        primary.Setters.Add(new Setter(Control.ForegroundProperty, new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.White)));
+        primary.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0)));
+        primary.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(18)));
+        primary.Setters.Add(new Setter(Control.FontWeightProperty, Microsoft.UI.Text.FontWeights.SemiBold));
+        primary.Setters.Add(new Setter(FrameworkElement.HeightProperty, 40d));
+        primary.Setters.Add(new Setter(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Stretch));
+        dialog.PrimaryButtonStyle = primary;
+
+        var close = new Style(typeof(Button));
+        close.Setters.Add(new Setter(Control.BackgroundProperty, new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x1D, 0x19, 0x28))));
+        close.Setters.Add(new Setter(Control.BorderBrushProperty, new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x2E, 0x26, 0x42))));
+        close.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(18)));
+        close.Setters.Add(new Setter(FrameworkElement.HeightProperty, 40d));
+        close.Setters.Add(new Setter(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Stretch));
+        dialog.CloseButtonStyle = close;
     }
 
     // (LollozzOS) intestazione del pop-up di aggiornamento: icona + sfumatura viola

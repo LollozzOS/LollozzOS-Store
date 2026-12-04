@@ -12,9 +12,10 @@ public static class LzAnimations
     {
         try
         {
-            var visual = ElementCompositionPreview.GetElementVisual(element);
-            var compositor = visual.Compositor;
-            ElementCompositionPreview.SetIsTranslationEnabled(element, true);
+            // Animazioni "facade" sull'UIElement (Opacity/Translation): NON si usa
+            // ElementCompositionPreview.GetElementVisual, altrimenti l'effetto al passaggio del
+            // mouse (CenterPoint/Scale sull'elemento) va in conflitto e manda in crash l'app.
+            var compositor = Microsoft.UI.Xaml.Media.CompositionTarget.GetCompositorForCurrentThread();
 
             var delay = TimeSpan.FromMilliseconds(Math.Min(index, 12) * 35);
             var duration = TimeSpan.FromMilliseconds(420);
@@ -26,6 +27,7 @@ public static class LzAnimations
             fade.Duration = duration;
             fade.DelayTime = delay;
             fade.DelayBehavior = AnimationDelayBehavior.SetInitialValueBeforeDelay;
+            fade.Target = "Opacity";
 
             var slide = compositor.CreateVector3KeyFrameAnimation();
             slide.InsertKeyFrame(0f, new Vector3(0, 24, 0));
@@ -33,9 +35,10 @@ public static class LzAnimations
             slide.Duration = duration;
             slide.DelayTime = delay;
             slide.DelayBehavior = AnimationDelayBehavior.SetInitialValueBeforeDelay;
+            slide.Target = "Translation";
 
-            visual.StartAnimation("Opacity", fade);
-            visual.StartAnimation("Translation", slide);
+            element.StartAnimation(fade);
+            element.StartAnimation(slide);
         }
         catch
         {

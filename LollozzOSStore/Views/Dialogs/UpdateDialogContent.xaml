@@ -5,9 +5,12 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-    <StackPanel Spacing="10">
+    <StackPanel MinWidth="420" Margin="0,6,0,0" Spacing="12">
         <TextBlock
             x:Name="StatusMessageTextBlock"
+            FontSize="14"
+            Foreground="#FFE8E2F4"
+            LineHeight="22"
             TextWrapping="Wrap" />
 
         <CheckBox
@@ -20,6 +23,8 @@
             Maximum="100"
             Value="0"
             Height="6"
+            CornerRadius="3"
+            Foreground="#FFA15CFF"
             Visibility="Collapsed" />
 
         <TextBlock

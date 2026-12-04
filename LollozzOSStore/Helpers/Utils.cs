@@ -414,12 +414,17 @@ class Utils
         CreateOrUpdateSpringAnimation(ref springAnimation, compositor, 1.025f);
         if (sender is FrameworkElement element)
         {
-            element.CenterPoint = new Vector3(
-                (float)(element.ActualWidth / 2.0),
-                (float)(element.ActualHeight / 2.0),
-                1f
-            );
-            element.StartAnimation(springAnimation);
+            // (LollozzOS) effetto solo estetico: un errore qui non deve mai chiudere l'app
+            try
+            {
+                element.CenterPoint = new Vector3(
+                    (float)(element.ActualWidth / 2.0),
+                    (float)(element.ActualHeight / 2.0),
+                    1f
+                );
+                element.StartAnimation(springAnimation);
+            }
+            catch { }
         }
     }
 
@@ -434,12 +439,17 @@ class Utils
         CreateOrUpdateSpringAnimation(ref springAnimation, compositor, 1.0f);
         if (sender is FrameworkElement element)
         {
-            element.CenterPoint = new Vector3(
-                (float)(element.ActualWidth / 2.0),
-                (float)(element.ActualHeight / 2.0),
-                1f
-            );
-            element.StartAnimation(springAnimation);
+            // (LollozzOS) effetto solo estetico: un errore qui non deve mai chiudere l'app
+            try
+            {
+                element.CenterPoint = new Vector3(
+                    (float)(element.ActualWidth / 2.0),
+                    (float)(element.ActualHeight / 2.0),
+                    1f
+                );
+                element.StartAnimation(springAnimation);
+            }
+            catch { }
         }
     }
 
