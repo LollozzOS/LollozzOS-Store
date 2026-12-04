@@ -49,10 +49,15 @@ public sealed partial class CategoriesPage : Page, IViewModelPage<CategoriesView
         ViewModel = App.GetService<CategoriesViewModel>();
         InitializeComponent();
         var i = 0;
+        // (1.3.2) un riquadro che non si costruisce non deve mai chiudere l'app
         foreach (var t in AppTiles)
-            AppsGrid.Children.Add(BuildTile(t, i++));
+        {
+            try { AppsGrid.Children.Add(BuildTile(t, i++)); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Categorie] {t.Key}: {ex}"); }
+        }
         foreach (var t in GameTiles)
-            GamesGrid.Children.Add(BuildTile(t, i++));
+        {
+            try { GamesGrid.Children.Add(BuildTile(t, i++)); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Categorie] {t.Key}: {ex}"); }
+        }
         SetToggle(apps: true);
     }
 
@@ -89,7 +94,7 @@ public sealed partial class CategoriesPage : Page, IViewModelPage<CategoriesView
         grid.Children.Add(new FontIcon
         {
             Glyph = t.Glyph,
-            FontFamily = (FontFamily)Application.Current.Resources["SymbolThemeFontFamily"],
+            FontFamily = new FontFamily("Segoe Fluent Icons,Segoe MDL2 Assets"),
             FontSize = 34,
             Foreground = new SolidColorBrush(Microsoft.UI.Colors.White),
             HorizontalAlignment = HorizontalAlignment.Right,
