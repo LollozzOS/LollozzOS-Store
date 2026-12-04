@@ -1,0 +1,291 @@
+<!--  (LollozzOS) stile unico dei pulsanti: pillola piena, niente angoli squadrati di Windows,
+      bordo e alone viola che pulsano al passaggio del mouse (come le altre app LollozzOS).  -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <LinearGradientBrush x:Key="LzPrimaryBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFA86BFF" />
+        <GradientStop Offset="1" Color="#FF7A33F0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LzBtnRingBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#FFD0A8FF" />
+        <GradientStop Offset="0.5" Color="#FF9B5CFF" />
+        <GradientStop Offset="1" Color="#FF6A1EE6" />
+    </LinearGradientBrush>
+
+    <ControlTemplate x:Key="LzButtonTemplate" TargetType="Button">
+        <Grid x:Name="LzRoot">
+            <!--  alone esterno  -->
+            <Border
+                x:Name="LzHoverGlow"
+                Margin="-4"
+                BorderBrush="#4D965AFF"
+                BorderThickness="4"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                IsHitTestVisible="False"
+                Opacity="0" />
+            <Border
+                x:Name="LzBg"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border
+                x:Name="LzLight"
+                Background="#16FFFFFF"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                IsHitTestVisible="False"
+                Opacity="0" />
+            <Border
+                x:Name="LzHoverRing"
+                BorderBrush="{StaticResource LzBtnRingBrush}"
+                BorderThickness="2"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                IsHitTestVisible="False"
+                Opacity="0" />
+            <ContentPresenter
+                x:Name="ContentPresenter"
+                Padding="{TemplateBinding Padding}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                Content="{TemplateBinding Content}"
+                ContentTemplate="{TemplateBinding ContentTemplate}"
+                ContentTransitions="{TemplateBinding ContentTransitions}"
+                FontSize="{TemplateBinding FontSize}"
+                FontWeight="{TemplateBinding FontWeight}"
+                Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="LzLight" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                            <DoubleAnimation
+                                AutoReverse="True"
+                                RepeatBehavior="Forever"
+                                Storyboard.TargetName="LzHoverRing"
+                                Storyboard.TargetProperty="Opacity"
+                                From="1"
+                                To="0.35"
+                                Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation
+                                AutoReverse="True"
+                                RepeatBehavior="Forever"
+                                Storyboard.TargetName="LzHoverGlow"
+                                Storyboard.TargetProperty="Opacity"
+                                From="1"
+                                To="0.3"
+                                Duration="0:0:0.85">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Target="LzHoverRing.Opacity" Value="1" />
+                            <Setter Target="LzLight.Opacity" Value="0.5" />
+                            <Setter Target="LzRoot.Opacity" Value="0.88" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Target="LzRoot.Opacity" Value="0.42" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <!--  Secondario (anche stile implicito di tutti i pulsanti)  -->
+    <Style x:Key="LzSecondaryButtonStyle" TargetType="Button">
+        <Setter Property="Template" Value="{StaticResource LzButtonTemplate}" />
+        <Setter Property="Background" Value="#FF1A1624" />
+        <Setter Property="BorderBrush" Value="#FF2E2640" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#FFECE8F5" />
+        <Setter Property="CornerRadius" Value="21" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="FocusVisualMargin" Value="-3" />
+    </Style>
+    <Style BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button" />
+
+    <Style x:Key="LzPrimaryButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource LzPrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <!--  i pulsanti "Accent" di Windows diventano quello principale LollozzOS  -->
+    <Style x:Key="AccentButtonStyle" BasedOn="{StaticResource LzPrimaryButtonStyle}" TargetType="Button" />
+
+    <Style x:Key="LzDangerButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Foreground" Value="#FFFF8FA3" />
+        <Setter Property="BorderBrush" Value="#FF4A2030" />
+    </Style>
+
+    <Style x:Key="LzWhiteButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="#FF2A0C63" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="CornerRadius" Value="22" />
+    </Style>
+
+    <Style x:Key="LzIconButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Width" Value="42" />
+        <Setter Property="Height" Value="42" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="21" />
+    </Style>
+
+    <!--  pulsanti trasparenti (icone nelle liste): stessa forma, senza fondo  -->
+    <Style x:Key="LzGhostButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+
+    <!--  selettori a pillola (App / Giochi, Installate / Cronologia)  -->
+    <Style x:Key="LzSegmentButtonStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="CornerRadius" Value="17" />
+    </Style>
+
+    <!--  pillole della Home  -->
+    <Style x:Key="LzChipStyle" BasedOn="{StaticResource LzSecondaryButtonStyle}" TargetType="Button">
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+
+    <!--  Installa (con freccia delle opzioni) in un'unica pillola  -->
+    <ControlTemplate x:Key="LzSplitPartTemplate" TargetType="Button">
+        <Grid x:Name="LzPartRoot" Background="Transparent">
+            <Border x:Name="LzPartLight" Background="#1CFFFFFF" Opacity="0" />
+            <ContentPresenter
+                x:Name="ContentPresenter"
+                Padding="{TemplateBinding Padding}"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Content="{TemplateBinding Content}"
+                ContentTemplate="{TemplateBinding ContentTemplate}"
+                FontSize="{TemplateBinding FontSize}"
+                FontWeight="{TemplateBinding FontWeight}"
+                Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Target="LzPartLight.Opacity" Value="1" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Target="LzPartLight.Opacity" Value="0.6" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Target="LzPartRoot.Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <Style x:Key="LzSplitButtonStyle" TargetType="SplitButton">
+        <Setter Property="Background" Value="{StaticResource LzPrimaryBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="Padding" Value="26,0,18,0" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="SplitButton">
+                    <Grid>
+                        <Border
+                            x:Name="LzHoverGlow"
+                            Margin="-4"
+                            BorderBrush="#4D965AFF"
+                            BorderThickness="4"
+                            CornerRadius="26"
+                            IsHitTestVisible="False"
+                            Opacity="0" />
+                        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="44" />
+                                </Grid.ColumnDefinitions>
+                                <Button
+                                    x:Name="PrimaryButton"
+                                    Padding="{TemplateBinding Padding}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    FontSize="{TemplateBinding FontSize}"
+                                    FontWeight="{TemplateBinding FontWeight}"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    IsTabStop="False"
+                                    Template="{StaticResource LzSplitPartTemplate}" />
+                                <Rectangle
+                                    Grid.Column="1"
+                                    Width="1"
+                                    Height="22"
+                                    VerticalAlignment="Center"
+                                    Fill="#59FFFFFF" />
+                                <Button
+                                    x:Name="SecondaryButton"
+                                    Grid.Column="2"
+                                    Padding="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    IsTabStop="False"
+                                    Template="{StaticResource LzSplitPartTemplate}">
+                                    <FontIcon FontFamily="{ThemeResource SymbolThemeFontFamily}" FontSize="11" Glyph="&#xE70D;" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                        <Border
+                            x:Name="LzHoverRing"
+                            BorderBrush="{StaticResource LzBtnRingBrush}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False"
+                            Opacity="0" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -18,7 +18,7 @@
       <!--  Layout definition for ItemsRepeater  -->
       <layout:VirtualGridLayout
         x:Key="VirtualGridLayout"
-        ItemsJustification="SpaceEvenly"
+        ItemsJustification="Start"
         ItemsStretch="Fill"
         MinColumnSpacing="17"
         MinItemHeight="212"
@@ -145,20 +145,19 @@
       >
         <StackPanel x:Name="ScrollContent">
         <!--  Header Section (scrolls away)  -->
-        <StackPanel x:Name="HeaderPanel" Margin="56,24,56,24">
-          <Grid Margin="0,0,0,27" HorizontalAlignment="Stretch">
+        <StackPanel x:Name="HeaderPanel" Margin="34,24,34,20">
+          <Grid Margin="0,0,0,4" HorizontalAlignment="Stretch">
             <TextBlock
               x:Name="HeaderTitle"
               HorizontalAlignment="Left"
-              FontSize="24"
-              Style="{ThemeResource SubtitleTextBlockStyle}"
+              VerticalAlignment="Center"
+              FontSize="28"
+              FontWeight="SemiBold"
               Text="{x:Bind HeaderText, Mode=OneWay}"
             />
             <Button
               x:Name="FilterBtn"
               HorizontalAlignment="Right"
-              Background="Transparent"
-              BorderThickness="0"
               Click="FilterBtn_Click"
               PointerEntered="FilterButton_PointerEntered"
               PointerExited="FilterButton_PointerExited"
@@ -186,10 +185,11 @@
           <!--  Filter Panel  -->
           <StackPanel
             x:Name="FilterPanel"
-            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-            BorderBrush="{ThemeResource ControlElevationBorderBrush}"
-            BorderThickness="0.7"
-            CornerRadius="8"
+            Margin="0,16,0,0"
+            Background="#FF15131B"
+            BorderBrush="#FF2A2338"
+            BorderThickness="1"
+            CornerRadius="16"
             Visibility="Collapsed"
           >
             <Grid>
@@ -232,7 +232,7 @@
         <ItemsRepeater
           x:Name="CardRepeater"
           ElementPrepared="CardRepeater_ElementPrepared"
-          Margin="56,0,56,0"
+          Margin="34,0,34,0"
           ItemTemplate="{StaticResource NormalItemTemplate}"
           ItemsSource="{x:Bind ItemsSource}"
           Layout="{StaticResource VirtualGridLayout}"

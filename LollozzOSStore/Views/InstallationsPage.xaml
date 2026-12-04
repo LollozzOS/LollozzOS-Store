@@ -277,7 +277,7 @@
                         Background="Transparent"
                         BorderThickness="0"
                         Click="ClearDependenciesButton_Click"
-                        Visibility="Collapsed">
+                        Visibility="Collapsed" MinHeight="0" CornerRadius="16">
                         <FontIcon
                             FontFamily="{StaticResource SymbolThemeFontFamily}"
                             FontSize="14"

@@ -29,6 +29,8 @@ public sealed partial class HomePage : Page, IViewModelPage<HomeViewModel>
         ViewModel = App.GetService<HomeViewModel>();
         _localeService = App.GetService<ILocaleService>();
         InitializeComponent();
+        // (1.3.1) clic in qualsiasi punto del banner (anche se lo scorrimento lo ha già gestito)
+        HeroFlip.AddHandler(TappedEvent, new TappedEventHandler(HeroFlip_Tapped), true);
         _heroTimer.Tick += (_, _) =>
         {
             if (ViewModel.Featured.Count > 1)
@@ -117,10 +119,38 @@ public sealed partial class HomePage : Page, IViewModelPage<HomeViewModel>
         Utils.HandlePointerExited(sender, e, ref _spring, _compositor);
     }
 
-    private async void Card_Tapped(object sender, TappedRoutedEventArgs e)
+    private void Hero_PointerEntered(object sender, PointerRoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { Tag: Card card })
-            return;
+        LzHover.Enter(sender);
+        _heroTimer.Stop();
+    }
+
+    private void Hero_PointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        LzHover.Exit(sender);
+        _heroTimer.Start();
+    }
+
+    private void HeroFlip_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        // le frecce per scorrere restano solo per scorrere
+        for (var d = e.OriginalSource as Microsoft.UI.Xaml.DependencyObject; d != null && d != HeroFlip; d = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetParent(d))
+        {
+            if (d is Microsoft.UI.Xaml.Controls.Primitives.ButtonBase)
+                return;
+        }
+        if (HeroFlip.SelectedItem is Card card)
+            _ = OpenCardAsync(card);
+    }
+
+    private void Card_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: Card card })
+            _ = OpenCardAsync(card);
+    }
+
+    private async Task OpenCardAsync(Card card)
+    {
 
         _navigateCts?.Cancel();
         _navigateCts = new CancellationTokenSource();

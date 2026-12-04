@@ -52,6 +52,18 @@ public class NavigationViewService : INavigationViewService
         return null;
     }
 
+    public NavigationViewItem? GetItemByParameterPrefix(string prefix)
+    {
+        if (_navigationView == null)
+            return null;
+        foreach (var item in _navigationView.MenuItems.Concat(_navigationView.FooterMenuItems).OfType<NavigationViewItem>())
+        {
+            if (item.GetValue(NavigationHelper.NavigateParameterProperty) is string p && p.StartsWith(prefix, StringComparison.Ordinal))
+                return item;
+        }
+        return null;
+    }
+
     private void OnBackRequested(
         NavigationView sender,
         NavigationViewBackRequestedEventArgs args

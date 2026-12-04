@@ -46,12 +46,8 @@
                 <Button
                     x:Uid="Gaming_Install"
                     Grid.Column="2"
-                    Padding="20,7"
                     VerticalAlignment="Center"
-                    Background="#FF1D1928"
-                    BorderBrush="#FF3A2A5C"
                     Click="RowInstall_Click"
-                    CornerRadius="16"
                     Tag="{x:Bind}"
                     Visibility="{x:Bind InstallVisibility, Mode=OneWay}" />
                 <Rectangle x:Name="LzHoverGlow" Grid.ColumnSpan="3" Margin="-14" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="15" RadiusY="15" />
@@ -90,9 +86,9 @@
                     Height="46"
                     Padding="26,0"
                     VerticalAlignment="Center"
-                    Background="White"
                     Click="InstallAll_Click"
-                    CornerRadius="23">
+                    CornerRadius="23"
+                    Style="{StaticResource LzWhiteButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="15" Foreground="#FF2A0C63" Glyph="&#xE896;" />
                         <TextBlock x:Name="InstallAllText" x:Uid="Gaming_InstallAll" FontSize="15" FontWeight="SemiBold" Foreground="#FF2A0C63" />

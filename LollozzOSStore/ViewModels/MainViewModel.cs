@@ -10,6 +10,9 @@ namespace LollozzOSStore.ViewModels;
 public partial class MainViewModel : ObservableRecipient, INavigationAware, ICardViewModel
 {
     public int F1Index = 0;
+
+    // (LollozzOS) avvisa il menu quando si passa da App a Giochi e viceversa
+    public static event Action<int>? MediaChanged;
     public int F2Index = 0;
     public MediaTypeRecommendation MediaType = MediaTypeRecommendation.Apps;
     public Category Category = Category.TopFree;
@@ -36,6 +39,8 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, ICar
             {
                 MediaType = MediaTypePairs[index];
                 F1Index = index;
+                UpdateHeader();
+                MediaChanged?.Invoke(index);
             }
         }
     }
@@ -50,10 +55,7 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, ICar
                 Category = CategoryTypePairs[index];
                 F2Index = index;
 
-                if (index >= 0 && index < ItemSourceFilter2.Count)
-                {
-                    HeaderText = ItemSourceFilter2[index];
-                }
+                UpdateHeader();
             }
         }
     }
@@ -106,11 +108,18 @@ public partial class MainViewModel : ObservableRecipient, INavigationAware, ICar
             "Filter_BestSelling".GetLocalized(),
         ];
 
-        if (ItemSourceFilter2.Count > 0)
-        {
-            var selectedIndex = Math.Clamp(F2Index, 0, ItemSourceFilter2.Count - 1);
-            HeaderText = ItemSourceFilter2[selectedIndex];
-        }
+        UpdateHeader();
+    }
+
+    // (LollozzOS) titolo "Giochi · Più scaricati gratis" / "App · ..."
+    private void UpdateHeader()
+    {
+        if (ItemSourceFilter2.Count == 0)
+            return;
+        var cat = ItemSourceFilter2[Math.Clamp(F2Index, 0, ItemSourceFilter2.Count - 1)];
+        HeaderText = ItemSourceFilter1.Count > 0
+            ? ItemSourceFilter1[Math.Clamp(F1Index, 0, ItemSourceFilter1.Count - 1)] + " · " + cat
+            : cat;
     }
 
     private void ClearCache()

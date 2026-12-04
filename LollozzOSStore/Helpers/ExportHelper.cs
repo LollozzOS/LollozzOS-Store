@@ -32,7 +32,7 @@ public static class ExportHelper
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
         };
-        var browse = new Button { Content = "Export_Browse".GetLocalized(), CornerRadius = new CornerRadius(16) };
+        var browse = new Button { Content = "Export_Browse".GetLocalized() };
         var pathRow = new Grid
         {
             Padding = new Thickness(14, 8, 8, 8),

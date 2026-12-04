@@ -862,7 +862,7 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
 
         InstallButton.Background = enabled
             ? (Microsoft.UI.Xaml.Media.Brush)
-                Application.Current.Resources["LzInstallBrush"]
+                Application.Current.Resources["LzPrimaryBrush"]
             : (Microsoft.UI.Xaml.Media.Brush)
                 Application.Current.Resources["ControlFillColorDisabledBrush"];
     }
@@ -1109,6 +1109,11 @@ public sealed partial class AppPage : Page, IViewModelPage<AppViewModel>
         if (item != null)
             item.InstallDependenciesSeparately = InstallDependenciesSeparatelyToggle.IsChecked;
     }
+
+    // (LollozzOS 1.3.1) bordo e alone viola che pulsano anche su Installa
+    private void InstallButton_PointerEntered(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e) => LzHover.Enter(sender);
+
+    private void InstallButton_PointerExited(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e) => LzHover.Exit(sender);
 
     // (LollozzOS) cuore Preferiti
     private void RefreshFavoriteIcon()

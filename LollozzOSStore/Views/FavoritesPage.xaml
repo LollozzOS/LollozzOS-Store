@@ -99,9 +99,8 @@
                                 Background="#66000000"
                                 BorderThickness="0"
                                 Click="Heart_Click"
-                                CornerRadius="17"
                                 Tag="{x:Bind ProductId}"
-                                Tapped="Heart_Tapped">
+                                Tapped="Heart_Tapped" MinHeight="0" CornerRadius="17">
                                 <FontIcon
                                     FontFamily="{StaticResource SymbolThemeFontFamily}"
                                     FontSize="15"

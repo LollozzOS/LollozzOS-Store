@@ -668,23 +668,10 @@ public sealed partial class AppUpdatePromptService
         dialog.CornerRadius = new CornerRadius(18);
         dialog.RequestedTheme = ElementTheme.Dark;
 
-        var primary = new Style(typeof(Button));
-        primary.Setters.Add(new Setter(Control.BackgroundProperty, Application.Current.Resources["LzInstallBrush"]));
-        primary.Setters.Add(new Setter(Control.ForegroundProperty, new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.White)));
-        primary.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0)));
-        primary.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(18)));
-        primary.Setters.Add(new Setter(Control.FontWeightProperty, Microsoft.UI.Text.FontWeights.SemiBold));
-        primary.Setters.Add(new Setter(FrameworkElement.HeightProperty, 40d));
-        primary.Setters.Add(new Setter(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Stretch));
-        dialog.PrimaryButtonStyle = primary;
-
-        var close = new Style(typeof(Button));
-        close.Setters.Add(new Setter(Control.BackgroundProperty, new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x1D, 0x19, 0x28))));
-        close.Setters.Add(new Setter(Control.BorderBrushProperty, new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x2E, 0x26, 0x42))));
-        close.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(18)));
-        close.Setters.Add(new Setter(FrameworkElement.HeightProperty, 40d));
-        close.Setters.Add(new Setter(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Stretch));
-        dialog.CloseButtonStyle = close;
+        // (LollozzOS 1.3.1) stessi pulsanti a pillola di tutta l'app
+        dialog.PrimaryButtonStyle = (Style)Application.Current.Resources["LzDialogPrimaryButtonStyle"];
+        dialog.SecondaryButtonStyle = (Style)Application.Current.Resources["LzDialogCloseButtonStyle"];
+        dialog.CloseButtonStyle = (Style)Application.Current.Resources["LzDialogCloseButtonStyle"];
     }
 
     // (LollozzOS) intestazione del pop-up di aggiornamento: icona + sfumatura viola

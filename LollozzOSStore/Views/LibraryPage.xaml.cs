@@ -105,7 +105,7 @@ public sealed partial class LibraryPage : Page, IViewModelPage<LibraryViewModel>
     private void SetTab(bool history)
     {
         _historyMode = history;
-        var on = (Brush)Application.Current.Resources["LzInstallBrush"];
+        var on = (Brush)Application.Current.Resources["LzPrimaryBrush"];
         var off = new SolidColorBrush(Windows.UI.Color.FromArgb(0, 0, 0, 0));
         var dim = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 0xC9, 0xC0, 0xDA));
         var white = new SolidColorBrush(Microsoft.UI.Colors.White);

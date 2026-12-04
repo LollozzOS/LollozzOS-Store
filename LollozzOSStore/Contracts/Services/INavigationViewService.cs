@@ -19,4 +19,7 @@ public interface INavigationViewService
     void UnregisterEvents();
 
     NavigationViewItem? GetSelectedItem(Type pageType);
+
+    // (LollozzOS) App e Giochi aprono la stessa pagina: si distinguono dal parametro
+    NavigationViewItem? GetItemByParameterPrefix(string prefix);
 }

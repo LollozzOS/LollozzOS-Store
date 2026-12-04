@@ -16,17 +16,13 @@
                         <Button
                             x:Name="AppsToggle"
                             x:Uid="Cat_Apps"
-                            Padding="18,6"
-                            BorderThickness="0"
                             Click="AppsToggle_Click"
-                            CornerRadius="16" />
+                            Style="{StaticResource LzSegmentButtonStyle}" />
                         <Button
                             x:Name="GamesToggle"
                             x:Uid="Cat_Games"
-                            Padding="18,6"
-                            BorderThickness="0"
                             Click="GamesToggle_Click"
-                            CornerRadius="16" />
+                            Style="{StaticResource LzSegmentButtonStyle}" />
                     </StackPanel>
                 </Border>
             </StackPanel>

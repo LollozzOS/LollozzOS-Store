@@ -30,17 +30,13 @@
                     <Button
                         x:Name="InstalledTab"
                         x:Uid="Library_TabInstalled"
-                        Padding="18,6"
-                        BorderThickness="0"
                         Click="InstalledTab_Click"
-                        CornerRadius="16" />
+                        Style="{StaticResource LzSegmentButtonStyle}" />
                     <Button
                         x:Name="HistoryTab"
                         x:Uid="Library_TabHistory"
-                        Padding="18,6"
-                        BorderThickness="0"
                         Click="HistoryTab_Click"
-                        CornerRadius="16" />
+                        Style="{StaticResource LzSegmentButtonStyle}" />
                 </StackPanel>
             </Border>
             <Button
@@ -49,10 +45,8 @@
                 Height="40"
                 Padding="20,0"
                 VerticalAlignment="Center"
-                Background="{ThemeResource LzInstallBrush}"
                 Click="UpdateAll_Click"
-                CornerRadius="20"
-                Foreground="White"
+                Style="{StaticResource LzPrimaryButtonStyle}"
                 Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" FontSize="14" Glyph="&#xE895;" />
@@ -66,10 +60,7 @@
                 Height="40"
                 Padding="20,0"
                 VerticalAlignment="Center"
-                Background="#FF1D1928"
-                BorderBrush="#FF3A2A5C"
                 Click="ClearHistory_Click"
-                CornerRadius="20"
                 Visibility="Collapsed" />
         </Grid>
         <TextBlock
@@ -123,20 +114,13 @@
                             <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
                                 <Button
                                     x:Uid="Library_Open"
-                                    Padding="20,7"
-                                    Background="{ThemeResource LzInstallBrush}"
                                     Click="Open_Click"
-                                    CornerRadius="16"
-                                    Foreground="White"
+                                    Style="{StaticResource LzPrimaryButtonStyle}"
                                     Tag="{x:Bind FamilyName}" />
                                 <Button
                                     x:Uid="Library_Uninstall"
-                                    Padding="16,7"
-                                    Background="#FF2A1018"
-                                    BorderBrush="#FF5C2433"
                                     Click="Uninstall_Click"
-                                    CornerRadius="16"
-                                    Foreground="#FFFF8FA3"
+                                    Style="{StaticResource LzDangerButtonStyle}"
                                     Tag="{x:Bind}" />
                             </StackPanel>
                             <Rectangle x:Name="LzHoverGlow" Grid.ColumnSpan="3" Margin="-14" Fill="{StaticResource LzHoverGlowBrush}" IsHitTestVisible="False" Opacity="0" RadiusX="13" RadiusY="13" />

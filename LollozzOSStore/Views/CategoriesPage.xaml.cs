@@ -140,7 +140,7 @@ public sealed partial class CategoriesPage : Page, IViewModelPage<CategoriesView
 
     private void SetToggle(bool apps)
     {
-        var on = (Brush)Application.Current.Resources["LzInstallBrush"];
+        var on = (Brush)Application.Current.Resources["LzPrimaryBrush"];
         var off = new SolidColorBrush(Windows.UI.Color.FromArgb(0, 0, 0, 0));
         AppsToggle.Background = apps ? on : off;
         GamesToggle.Background = apps ? off : on;

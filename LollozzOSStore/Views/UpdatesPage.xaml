@@ -11,7 +11,7 @@
         <helper:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <helper:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
         <helper:StringToUriConverter x:Key="StringToUriConverter" />
-        <Style x:Key="TransparentButtonStyle" TargetType="Button">
+        <Style x:Key="TransparentButtonStyle" BasedOn="{StaticResource LzGhostButtonStyle}" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
