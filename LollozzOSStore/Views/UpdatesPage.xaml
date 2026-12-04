@@ -189,7 +189,7 @@
                                     Padding="8"
                                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    BorderThickness="1"
+                                    BorderThickness="0"
                                     ColumnSpacing="12"
                                     CornerRadius="8">
                                     <Grid.ColumnDefinitions>
@@ -262,7 +262,7 @@
                                 Padding="16"
                                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
+                                BorderThickness="0"
                                 ColumnSpacing="12"
                                 CornerRadius="8">
                                 <Grid.ColumnDefinitions>
@@ -405,7 +405,7 @@
                                 Padding="16"
                                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
+                                BorderThickness="0"
                                 ColumnSpacing="12"
                                 CornerRadius="8">
                                 <Grid.ColumnDefinitions>

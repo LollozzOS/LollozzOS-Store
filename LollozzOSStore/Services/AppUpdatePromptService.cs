@@ -664,7 +664,7 @@ public sealed partial class AppUpdatePromptService
     {
         dialog.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x12, 0x10, 0x18));
         dialog.BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x3A, 0x2A, 0x5C));
-        dialog.BorderThickness = new Thickness(1);
+        dialog.BorderThickness = new Thickness(0);
         dialog.CornerRadius = new CornerRadius(18);
         dialog.RequestedTheme = ElementTheme.Dark;
 
@@ -697,7 +697,7 @@ public sealed partial class AppUpdatePromptService
             CornerRadius = new CornerRadius(16),
             Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x12, 0x10, 0x18)),
             BorderBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)),
-            BorderThickness = new Thickness(1),
+            BorderThickness = new Thickness(0),
             Child = iconImage,
         };
         var title = new TextBlock

@@ -31,7 +31,7 @@
                         Padding="20"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="8"
                         RowSpacing="12">
                         <Grid.RowDefinitions>
@@ -76,7 +76,7 @@
                         Padding="20"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="8"
                         RowSpacing="12">
                         <Grid.RowDefinitions>
@@ -126,7 +126,7 @@
                         Padding="20"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="8"
                         RowSpacing="12">
                         <Grid.RowDefinitions>
@@ -156,7 +156,7 @@
                         Padding="20"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="8"
                         RowSpacing="10">
                         <Grid.RowDefinitions>
@@ -184,7 +184,7 @@
                         Padding="20"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="8"
                         RowSpacing="10">
                         <Grid.RowDefinitions>
@@ -213,7 +213,7 @@
                         Padding="20"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="8"
                         RowSpacing="10">
                         <Grid.RowDefinitions>
@@ -270,7 +270,7 @@
                 VerticalAlignment="Center"
                 Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
+                BorderThickness="0"
                 CornerRadius="12"
                 Tapped="LicenseLightboxContent_Tapped">
                 <Grid RowSpacing="12">

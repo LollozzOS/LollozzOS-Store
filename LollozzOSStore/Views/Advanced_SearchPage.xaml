@@ -30,7 +30,7 @@
             Padding="20"
             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
+            BorderThickness="0"
             CornerRadius="8"
             RowSpacing="12"
           >
@@ -87,7 +87,7 @@
             Padding="16"
             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
+            BorderThickness="0"
             ColumnSpacing="12"
             CornerRadius="8"
             Visibility="{x:Bind ViewModel.HasError, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"
@@ -126,7 +126,7 @@
               Padding="16"
               Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
               BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-              BorderThickness="1"
+              BorderThickness="0"
               CornerRadius="8"
               RowSpacing="6"
             >
@@ -173,7 +173,7 @@
               Padding="16"
               Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
               BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-              BorderThickness="1"
+              BorderThickness="0"
               CornerRadius="8"
               RowSpacing="6"
             >
@@ -220,7 +220,7 @@
               Padding="16"
               Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
               BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-              BorderThickness="1"
+              BorderThickness="0"
               CornerRadius="8"
               RowSpacing="6"
             >

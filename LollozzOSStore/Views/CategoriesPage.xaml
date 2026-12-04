@@ -10,7 +10,7 @@
                     Padding="4"
                     Background="#FF15131B"
                     BorderBrush="#FF2A2338"
-                    BorderThickness="1"
+                    BorderThickness="0"
                     CornerRadius="20">
                     <StackPanel Orientation="Horizontal" Spacing="2">
                         <Button

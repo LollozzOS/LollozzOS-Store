@@ -83,7 +83,7 @@
         <Setter Property="Background" Value="#FF121018" />
         <Setter Property="Foreground" Value="#FFF2F0F7" />
         <Setter Property="BorderBrush" Value="#FF3A2A5C" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="18" />
         <Setter Property="PrimaryButtonStyle" Value="{StaticResource LzDialogPrimaryButtonStyle}" />
         <Setter Property="CloseButtonStyle" Value="{StaticResource LzDialogCloseButtonStyle}" />

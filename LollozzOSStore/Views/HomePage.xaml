@@ -17,7 +17,7 @@
                 Height="204"
                 Background="#FF15131B"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
+                BorderThickness="0"
                 CornerRadius="16"
                 PointerEntered="Card_PointerEntered"
                 PointerExited="Card_PointerExited"

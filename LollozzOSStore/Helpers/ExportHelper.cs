@@ -39,7 +39,7 @@ public static class ExportHelper
             CornerRadius = new CornerRadius(12),
             Background = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x1A, 0x16, 0x24)),
             BorderBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 0x2E, 0x26, 0x42)),
-            BorderThickness = new Thickness(1),
+            BorderThickness = new Thickness(0),
             ColumnSpacing = 10,
         };
         pathRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });

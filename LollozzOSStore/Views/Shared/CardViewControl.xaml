@@ -43,7 +43,7 @@
             VerticalAlignment="Stretch"
             Background="#FF15131B"
             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
+            BorderThickness="0"
             CornerRadius="16"
           >
             <Image Height="130" VerticalAlignment="Top" Opacity="0.55" Stretch="UniformToFill">
@@ -188,7 +188,7 @@
             Margin="0,16,0,0"
             Background="#FF15131B"
             BorderBrush="#FF2A2338"
-            BorderThickness="1"
+            BorderThickness="0"
             CornerRadius="16"
             Visibility="Collapsed"
           >

@@ -87,7 +87,7 @@ public sealed partial class CategoriesPage : Page, IViewModelPage<CategoriesView
             CornerRadius = new CornerRadius(18),
             Background = bg,
             BorderBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF)),
-            BorderThickness = new Thickness(1),
+            BorderThickness = new Thickness(0),
             Tag = t,
         };
         grid.Children.Add(new Microsoft.UI.Xaml.Shapes.Rectangle { Fill = shade, IsHitTestVisible = false });

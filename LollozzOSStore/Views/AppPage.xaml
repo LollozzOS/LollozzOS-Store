@@ -408,7 +408,7 @@
                         Margin="0,36,0,0"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="10">
                         <TextBlock
                             x:Uid="AppPage_Screenshots"
@@ -513,7 +513,7 @@
                         Margin="0,8"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="10">
                         <TextBlock
                             x:Uid="AppPage_Description"
@@ -533,7 +533,7 @@
                     <StackPanel
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="10">
                         <TextBlock
                             x:Uid="AppPage_MoreDetails"
