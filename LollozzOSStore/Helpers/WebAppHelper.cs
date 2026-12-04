@@ -1,6 +1,4 @@
 using System.IO.Compression;
-using System.Runtime.InteropServices;
-using System.Runtime.InteropServices.Marshalling;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
@@ -253,71 +251,24 @@ public static partial class WebAppHelper
         return ms.ToArray();
     }
 
-    // ---- collegamento .lnk tramite COM (IShellLinkW / IPersistFile), compatibile NativeAOT ----
+    // ---- collegamento .lnk con l'interop COM già usata dallo Store (ShellInterop, NativeAOT) ----
 
     private static void CreateShortcut(string lnkPath, string target, string arguments, string? icon, string description)
     {
-        var clsid = new Guid("00021401-0000-0000-C000-000000000046");
-        var iidUnknown = new Guid("00000000-0000-0000-C000-000000000046");
-        var hr = CoCreateInstance(in clsid, 0, 1 /* CLSCTX_INPROC_SERVER */, in iidUnknown, out var punk);
-        Marshal.ThrowExceptionForHR(hr);
+        var shortcut = (IShellLinkW)ShellInterop.CreateComObject(ShellInterop.CLSID_ShellLink);
         try
         {
-            var cw = new StrategyBasedComWrappers();
-            var obj = cw.GetOrCreateObjectForComInstance(punk, CreateObjectFlags.None);
-            var link = (IShellLinkW)obj;
-            link.SetPath(target);
-            link.SetArguments(arguments);
-            link.SetWorkingDirectory(Path.GetDirectoryName(target) ?? string.Empty);
-            link.SetDescription(description);
+            shortcut.SetPath(target);
+            shortcut.SetArguments(arguments);
+            shortcut.SetWorkingDirectory(Path.GetDirectoryName(target) ?? string.Empty);
+            shortcut.SetDescription(description);
             if (!string.IsNullOrWhiteSpace(icon))
-                link.SetIconLocation(icon, 0);
-            var file = (IPersistFile)obj;
-            file.Save(lnkPath, 1);
+                shortcut.SetIconLocation(icon, 0);
+            ((IPersistFile)shortcut).Save(lnkPath, fRemember: 1);
         }
         finally
         {
-            Marshal.Release(punk);
+            ShellInterop.Release(shortcut);
         }
     }
-
-    [LibraryImport("ole32.dll")]
-    private static partial int CoCreateInstance(in Guid rclsid, nint pUnkOuter, uint dwClsContext, in Guid riid, out nint ppv);
-}
-
-[GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
-[Guid("000214F9-0000-0000-C000-000000000046")]
-internal partial interface IShellLinkW
-{
-    void GetPath(nint pszFile, int cch, nint pfd, uint fFlags);
-    void GetIDList(out nint ppidl);
-    void SetIDList(nint pidl);
-    void GetDescription(nint pszName, int cch);
-    void SetDescription(string pszName);
-    void GetWorkingDirectory(nint pszDir, int cch);
-    void SetWorkingDirectory(string pszDir);
-    void GetArguments(nint pszArgs, int cch);
-    void SetArguments(string pszArgs);
-    void GetHotkey(out short pwHotkey);
-    void SetHotkey(short wHotkey);
-    void GetShowCmd(out int piShowCmd);
-    void SetShowCmd(int iShowCmd);
-    void GetIconLocation(nint pszIconPath, int cch, out int piIcon);
-    void SetIconLocation(string pszIconPath, int iIcon);
-    void SetRelativePath(string pszPathRel, uint dwReserved);
-    void Resolve(nint hwnd, uint fFlags);
-    void SetPath(string pszFile);
-}
-
-[GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
-[Guid("0000010b-0000-0000-C000-000000000046")]
-internal partial interface IPersistFile
-{
-    void GetClassID(out Guid pClassID);
-    [PreserveSig]
-    int IsDirty();
-    void Load(string pszFileName, uint dwMode);
-    void Save(string pszFileName, int fRemember);
-    void SaveCompleted(string pszFileName);
-    void GetCurFile(out nint ppszFileName);
 }
