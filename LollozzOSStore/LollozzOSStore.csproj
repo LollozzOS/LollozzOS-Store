@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+		<Platforms>x86;x64;arm64</Platforms>
+		<RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+		<RootNamespace>LollozzOSStore</RootNamespace>
+		<AssemblyName>LollozzOSStore</AssemblyName>
+		<AssemblyTitle>LollozzOS Store</AssemblyTitle>
+		<Product>LollozzOS Store</Product>
+		<Company>LollozzOS</Company>
+		<Copyright>LollozzOS</Copyright>
+		<FileVersion>1.0.0.0</FileVersion>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<ApplicationIcon>Assets\LollozzOSStore.ico</ApplicationIcon>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UseWinUI>true</UseWinUI>
+		<WindowsPackageType>None</WindowsPackageType>
+		<EnableMsixTooling>true</EnableMsixTooling>
+		<WebView2UseWpf>false</WebView2UseWpf>
+		<WebView2UseWinForms>false</WebView2UseWinForms>
+		<WebView2DispatchAdapterNamespace>LollozzOSStore</WebView2DispatchAdapterNamespace>
+    <!-- Disabled due to .NET 9 runtime regression on older Windows 10 (https://github.com/dotnet/docs/issues/42600) -->
+		<CETCompat>false</CETCompat>
+		<DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<PublishAot>true</PublishAot>
+		<ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+		<CsWinRTAotWarningLevel>2</CsWinRTAotWarningLevel>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(PublishAot)' != 'true' and '$(PublishTrimmed)' == 'true'">
+		<DynamicCodeSupport>false</DynamicCodeSupport>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="CommunityToolkit.WinUI.Media" Version="8.2.251219" />
+		<PackageReference Include="Downloader" Version="5.10.2" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+		<PackageReference Include="Microsoft.Windows.AI.MachineLearning" Version="2.6.93" ExcludeAssets="runtime;native" />
+		<PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
+		<PackageReference Include="Serilog" Version="4.4.2" />
+		<PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+		<PackageReference Include="WinUIEx" Version="2.9.3" />
+		<ProjectReference Include="..\StoreListings\StoreListings.Library\StoreListings.Library.csproj" />
+		<ProjectReference Include="..\LollozzOSStore.Updater\LollozzOSStore.Updater.csproj">
+			<ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+			<OutputItemType>Content</OutputItemType>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+			<GlobalPropertiesToRemove>EnableMsixTooling;WindowsPackageType</GlobalPropertiesToRemove>
+		</ProjectReference>
+	</ItemGroup>
+	<ItemGroup>
+		<Manifest Include="$(ApplicationManifest)" />
+		<None Update="appsettings.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<Content Remove="Assets\**\*" />
+		<Content Include="Assets\**\*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+	<Target Name="PublishNativeAotUpdater" AfterTargets="Publish" Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">
+		<PropertyGroup>
+			<_UpdaterAotPublishDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'updater-aot'))</_UpdaterAotPublishDir>
+		</PropertyGroup>
+		<MSBuild Projects="..\LollozzOSStore.Updater\LollozzOSStore.Updater.csproj" Targets="Publish" Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);PublishDir=$(_UpdaterAotPublishDir)" />
+		<ItemGroup>
+			<_FrameworkDependentUpdaterFiles Include="$(PublishDir)LollozzOS Store Updater.*" />
+		</ItemGroup>
+		<Delete Files="@(_FrameworkDependentUpdaterFiles)" />
+		<Copy SourceFiles="$(_UpdaterAotPublishDir)LollozzOS Store Updater.exe" DestinationFolder="$(PublishDir)" />
+	</Target>
+</Project>

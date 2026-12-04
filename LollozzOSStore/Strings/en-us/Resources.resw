@@ -1,0 +1,954 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>LollozzOS Store</value>
+  </data>
+  <data name="Shell_Main.Content" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Shell_Advanced_Search.Content" xml:space="preserve">
+    <value>Advanced Search</value>
+  </data>
+  <data name="Shell_Install.Content" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Shell_Updates.Content" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Shell_Downloads.Content" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="Shell_App.Content" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Shell_SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Shell_AppTitleBarText.Text" xml:space="preserve">
+    <value>LollozzOS Store</value>
+  </data>
+  <data name="Settings_Title.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Theme.Text" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_Theme_Default.Content" xml:space="preserve">
+    <value>System Default</value>
+  </data>
+  <data name="Settings_LocaleAndRegion.Text" xml:space="preserve">
+    <value>Language &amp; Region</value>
+  </data>
+  <data name="Settings_Language.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_Market.Text" xml:space="preserve">
+    <value>Market (Region)</value>
+  </data>
+  <data name="Settings_RelaunchInfoBar.Title" xml:space="preserve">
+    <value>Restart required</value>
+  </data>
+  <data name="Settings_RelaunchInfoBar.Message" xml:space="preserve">
+    <value>Relaunch LollozzOS Store to apply your language changes.</value>
+  </data>
+  <data name="Settings_RelaunchButton.Content" xml:space="preserve">
+    <value>Relaunch</value>
+  </data>
+  <data name="Settings_Architecture.Text" xml:space="preserve">
+    <value>Architecture</value>
+  </data>
+  <data name="Settings_ArchitectureDescription.Text" xml:space="preserve">
+    <value>Select your system architecture</value>
+  </data>
+  <data name="Settings_Reset.Text" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Settings_ResetDescription.Text" xml:space="preserve">
+    <value>Reset LollozzOS Store to default settings.</value>
+  </data>
+  <data name="Settings_ResetButton.Content" xml:space="preserve">
+    <value>Reset app</value>
+  </data>
+  <data name="Settings_ResetDialogTitle" xml:space="preserve">
+    <value>Reset app data?</value>
+  </data>
+  <data name="Settings_ResetDialogContent" xml:space="preserve">
+    <value>This will remove all downloaded files and cached download data, and restore language, region, and architecture to defaults. The app will restart automatically. This action cannot be undone.</value>
+  </data>
+  <data name="Settings_ResetDialogPrimary" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Settings_ResetDialogCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Settings_About.Text" xml:space="preserve">
+    <value>About this application</value>
+  </data>
+  <data name="Settings_AboutDescription.Text" xml:space="preserve">
+    <value>An open-source, privacy-oriented alternative client for the Microsoft Store to browse, download, install, and update Store apps.</value>
+  </data>
+  <data name="SettingsPage_GitHubRepoLink.Content" xml:space="preserve">
+    <value>GitHub repository</value>
+  </data>
+  <data name="SettingsPage_DiscordLink.Content" xml:space="preserve">
+    <value>Discord community</value>
+  </data>
+  <data name="SettingsPage_LicenseLink.Content" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="Settings_DiagnosticsLogs.Text" xml:space="preserve">
+    <value>Diagnostics logs</value>
+  </data>
+  <data name="Settings_DiagnosticsLogsDescription.Text" xml:space="preserve">
+    <value>Open the logs folder for troubleshooting.</value>
+  </data>
+  <data name="Settings_DiagnosticsLogsButton.Content" xml:space="preserve">
+    <value>Open logs folder</value>
+  </data>
+  <data name="Settings_AppUpdates.Text" xml:space="preserve">
+    <value>Application updates</value>
+  </data>
+  <data name="Settings_AppUpdatesButton.Content" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Settings_UpdaterConfirmTitle" xml:space="preserve">
+    <value>Update available</value>
+  </data>
+  <data name="Settings_UpdaterConfirmContent" xml:space="preserve">
+    <value>Version {0} is ready to install. The app will restart to apply the update.</value>
+  </data>
+  <data name="Settings_UpdaterConfirmPrimary" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Settings_UpdaterAlreadyLatestTitle" xml:space="preserve">
+    <value>You're up to date</value>
+  </data>
+  <data name="Settings_UpdaterAlreadyLatestContent" xml:space="preserve">
+    <value>latest version already installed.</value>
+  </data>
+  <data name="Settings_UpdaterErrorTitle" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Settings_UpdaterErrorContent" xml:space="preserve">
+    <value>The update could not be completed. {0}</value>
+  </data>
+  <data name="Settings_UpdaterDialogClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Settings_UpdaterDialogCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Settings_UpdaterCheckingTitle" xml:space="preserve">
+    <value>Checking for updates</value>
+  </data>
+  <data name="Settings_UpdaterCheckingContent" xml:space="preserve">
+    <value>Looking for the latest version.</value>
+  </data>
+  <data name="Settings_UpdaterCheckCanceledContent" xml:space="preserve">
+    <value>Check canceled. Try again anytime.</value>
+  </data>
+  <data name="Settings_UpdaterStartupCheckbox" xml:space="preserve">
+    <value>Check for updates on startup</value>
+  </data>
+  <data name="Settings_UpdaterProgressPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Settings_UpdaterInstallingTitle" xml:space="preserve">
+    <value>Installing update</value>
+  </data>
+  <data name="CardView_Loading.Text" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="CardView_Filters.Text" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="CardView_ApplyBtn.Content" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="CardView_NoResults_Title.Text" xml:space="preserve">
+    <value>No results found</value>
+  </data>
+  <data name="CardView_NoResults_Subtitle.Text" xml:space="preserve">
+    <value>Try different keywords or remove search filters</value>
+  </data>
+  <data name="CardView_Error_LoadFailed" xml:space="preserve">
+    <value>Failed to load cards: {0}</value>
+  </data>
+  <data name="CardView_Error_OpenFailed" xml:space="preserve">
+    <value>Failed to open item: {0}</value>
+  </data>
+  <data name="Filter_Apps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Filter_Games" xml:space="preserve">
+    <value>Games</value>
+  </data>
+  <data name="Filter_TopFree" xml:space="preserve">
+    <value>Top Free</value>
+  </data>
+  <data name="Filter_TopPaid" xml:space="preserve">
+    <value>Top Paid</value>
+  </data>
+  <data name="Filter_TopTrending" xml:space="preserve">
+    <value>Top Trending</value>
+  </data>
+  <data name="Filter_Specials" xml:space="preserve">
+    <value>Specials</value>
+  </data>
+  <data name="Filter_BestSelling" xml:space="preserve">
+    <value>Best Selling</value>
+  </data>
+  <data name="AdvancedSearch_Header.Text" xml:space="preserve">
+    <value>Advanced Search</value>
+  </data>
+  <data name="AdvancedSearch_SearchHint.Text" xml:space="preserve">
+    <value>Search by URL, product ID, or package family name</value>
+  </data>
+  <data name="AdvancedSearch_TypeUrl.Content" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="AdvancedSearch_TypeProductId.Content" xml:space="preserve">
+    <value>Product ID</value>
+  </data>
+  <data name="AdvancedSearch_TypePfn.Content" xml:space="preserve">
+    <value>Package Family Name</value>
+  </data>
+  <data name="AdvancedSearch_SearchBtn.Text" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="AdvancedSearch_LookingUp.Text" xml:space="preserve">
+    <value>Looking up product</value>
+  </data>
+  <data name="AdvancedSearch_UrlCard_Title.Text" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="AdvancedSearch_UrlCard_Desc.Text" xml:space="preserve">
+    <value>Paste a Microsoft Store product URL to automatically extract and look up the product.</value>
+  </data>
+  <data name="AdvancedSearch_UrlCard_Example.Text" xml:space="preserve">
+    <value>e.g. https://apps.microsoft.com/detail/9WZDNCRFHVJL</value>
+  </data>
+  <data name="AdvancedSearch_ProductIdCard_Title.Text" xml:space="preserve">
+    <value>Product ID</value>
+  </data>
+  <data name="AdvancedSearch_ProductIdCard_Desc.Text" xml:space="preserve">
+    <value>Enter the product's alphanumeric store ID to navigate directly to its page.</value>
+  </data>
+  <data name="AdvancedSearch_ProductIdCard_Example.Text" xml:space="preserve">
+    <value>e.g. 9WZDNCRFHVJL</value>
+  </data>
+  <data name="AdvancedSearch_PfnCard_Title.Text" xml:space="preserve">
+    <value>Package Family Name</value>
+  </data>
+  <data name="AdvancedSearch_PfnCard_Desc.Text" xml:space="preserve">
+    <value>Enter the app's package family name to look up its store page.</value>
+  </data>
+  <data name="AdvancedSearch_PfnCard_Example.Text" xml:space="preserve">
+    <value>e.g. Microsoft.WindowsTerminal_8wekyb3d8bbwe</value>
+  </data>
+  <data name="AdvancedSearch_Placeholder_Url" xml:space="preserve">
+    <value>https://apps.microsoft.com/detail/...</value>
+  </data>
+  <data name="AdvancedSearch_Placeholder_ProductId" xml:space="preserve">
+    <value>e.g. 9WZDNCRFHVJL</value>
+  </data>
+  <data name="AdvancedSearch_Placeholder_Pfn" xml:space="preserve">
+    <value>e.g. Microsoft.WindowsTerminal_8wekyb3d8bbwe</value>
+  </data>
+  <data name="AdvancedSearch_Placeholder_Default" xml:space="preserve">
+    <value>Enter a value to search</value>
+  </data>
+  <data name="AdvancedSearch_Error_EmptyQuery" xml:space="preserve">
+    <value>Please enter a value to search.</value>
+  </data>
+  <data name="AdvancedSearch_Error_InvalidUrl" xml:space="preserve">
+    <value>Could not extract a product ID from this URL. Make sure it is a valid Microsoft Store URL.</value>
+  </data>
+  <data name="AdvancedSearch_Error_NoPfnResult" xml:space="preserve">
+    <value>No product found for this Package Family Name.</value>
+  </data>
+  <data name="AdvancedSearch_Error_FailedLookup" xml:space="preserve">
+    <value>Failed to find product: {0}</value>
+  </data>
+  <data name="AppPage_Loading.Text" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="AppPage_BypassFilters.Text" xml:space="preserve">
+    <value>Bypass Filters</value>
+  </data>
+  <data name="AppPage_CheckUpdates.Text" xml:space="preserve">
+    <value>Check Updates</value>
+  </data>
+  <data name="AppPage_Screenshots.Text" xml:space="preserve">
+    <value>Screenshots</value>
+  </data>
+  <data name="AppPage_Description.Text" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="AppPage_MoreDetails.Text" xml:space="preserve">
+    <value>More Details</value>
+  </data>
+  <data name="AppPage_AppSize.Text" xml:space="preserve">
+    <value>App Size:</value>
+  </data>
+  <data name="AppPage_Version.Text" xml:space="preserve">
+    <value>Version:</value>
+  </data>
+  <data name="AppPage_LastUpdated.Text" xml:space="preserve">
+    <value>Last Updated:</value>
+  </data>
+  <data name="AppPage_Error_LoadTitle" xml:space="preserve">
+    <value>Error loading app</value>
+  </data>
+  <data name="AppPage_Error_LoadMessage" xml:space="preserve">
+    <value>Could not load app details: {0}</value>
+  </data>
+  <data name="AppPage_Error_CheckUpdatesTitle" xml:space="preserve">
+    <value>Check Updates</value>
+  </data>
+  <data name="AppPage_Error_VersionCheckMsg" xml:space="preserve">
+    <value>Could not retrieve the latest version. The app may not be available or the check failed.</value>
+  </data>
+  <data name="AppPage_Error_UpdateCheckFailed" xml:space="preserve">
+    <value>Failed to check for updates: {0}</value>
+  </data>
+  <data name="AppPage_Error_OperationCanceled" xml:space="preserve">
+    <value>Operation canceled.</value>
+  </data>
+  <data name="AppPage_Error_NotSupportedTitle" xml:space="preserve">
+    <value>App not supported</value>
+  </data>
+  <data name="AppPage_Error_NotSupportedMsg" xml:space="preserve">
+    <value>This app isn't supported. Try a different app or check again later.</value>
+  </data>
+  <data name="AppPage_Error_StoreQueryFailedTitle" xml:space="preserve">
+    <value>Couldn't reach the Store</value>
+  </data>
+  <data name="AppPage_Error_StoreQueryFailedMsg" xml:space="preserve">
+    <value>We couldn't retrieve this app's download details right now. Check your internet connection and try again.</value>
+  </data>
+  <data name="AppPage_Error_OsIncompatibleTitle" xml:space="preserve">
+    <value>App not supported</value>
+  </data>
+  <data name="AppPage_Error_OsIncompatibleMsg" xml:space="preserve">
+    <value>This app requires a newer version of Windows than this device is running.</value>
+  </data>
+  <data name="AppPage_Error_ArchIncompatibleTitle" xml:space="preserve">
+    <value>App not supported</value>
+  </data>
+  <data name="AppPage_Error_ArchIncompatibleMsg" xml:space="preserve">
+    <value>This app doesn't offer a build compatible with your device's processor (CPU architecture).</value>
+  </data>
+  <data name="AppPage_Error_NoInstallerTitle" xml:space="preserve">
+    <value>App not available</value>
+  </data>
+  <data name="AppPage_Error_NoInstallerMsg" xml:space="preserve">
+    <value>No installable package is published for this app right now. Check again later.</value>
+  </data>
+  <data name="AppPage_Error_DownloadInfoTitle" xml:space="preserve">
+    <value>Download unavailable</value>
+  </data>
+  <data name="AppPage_Error_DownloadInfoMsg" xml:space="preserve">
+    <value>We couldn't get a download link for this app right now. Try again later.</value>
+  </data>
+  <data name="AppPage_Error_UnsupportedTypeTitle" xml:space="preserve">
+    <value>App not supported</value>
+  </data>
+  <data name="AppPage_Error_UnsupportedTypeMsg" xml:space="preserve">
+    <value>This app uses an installer type that LollozzOS Store doesn't support yet.</value>
+  </data>
+  <data name="AppPage_Error_FailedToInstall" xml:space="preserve">
+    <value>Failed to install.</value>
+  </data>
+  <data name="AppPage_Error_UnableToOpenTitle" xml:space="preserve">
+    <value>Unable to open app</value>
+  </data>
+  <data name="AppPage_Error_NotInstalledPackaged" xml:space="preserve">
+    <value>This app package was not found in the Windows package manager. It may not be installed.</value>
+  </data>
+  <data name="AppPage_Error_NoAppEntries" xml:space="preserve">
+    <value>The app package is installed, but no launchable app entries were found.</value>
+  </data>
+  <data name="AppPage_Error_CantOpen" xml:space="preserve">
+    <value>The app couldn't be opened. Try reinstalling the app.</value>
+  </data>
+  <data name="AppPage_Error_NotInstalledWin32" xml:space="preserve">
+    <value>This app was not found in the Windows uninstall registry. It may not be installed.</value>
+  </data>
+  <data name="AppPage_Error_MissingLaunchTarget" xml:space="preserve">
+    <value>The app appears to be installed, but a launch target couldn't be found (Start Menu/DisplayIcon). The app may have been installed incorrectly.</value>
+  </data>
+  <data name="AppPage_Error_MissingLaunchFile" xml:space="preserve">
+    <value>The app appears to be installed, but its launch file couldn't be found on disk. The app may have been moved or installed incorrectly.</value>
+  </data>
+  <data name="AppPage_Error_InstalledVersion" xml:space="preserve">
+    <value>
+
+Installed version: {0}</value>
+  </data>
+  <data name="AppPage_Error_InstallerMissingTitle" xml:space="preserve">
+    <value>Installer missing</value>
+  </data>
+  <data name="AppPage_Error_InstallerMissingMsg" xml:space="preserve">
+    <value>The unpackaged installer (EXE/MSI) could not be found on disk.</value>
+  </data>
+  <data name="AppPage_Manual_Install_Title" xml:space="preserve">
+    <value>Manual installation required</value>
+  </data>
+  <data name="AppPage_Manual_Install_Msg" xml:space="preserve">
+    <value>This app uses an unpackaged installer (EXE/MSI). It will open now and may require additional steps to finish installing.</value>
+  </data>
+  <data name="AppPage_Btn_OpenInstaller" xml:space="preserve">
+    <value>Open installer</value>
+  </data>
+  <data name="AppPage_Error_UnableToOpenInstallerTitle" xml:space="preserve">
+    <value>Unable to open installer</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Status_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Status_Downloading" xml:space="preserve">
+    <value>Downloading</value>
+  </data>
+  <data name="Status_Installing" xml:space="preserve">
+    <value>Installing</value>
+  </data>
+  <data name="Status_Cancelling" xml:space="preserve">
+    <value>Cancelling</value>
+  </data>
+  <data name="Status_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Status_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Status_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Status_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="Download_File" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="Download_Files" xml:space="preserve">
+    <value>files</value>
+  </data>
+  <data name="Download_Status_DownloadingFiles" xml:space="preserve">
+    <value>Downloading ({0}/{1}) {2}</value>
+  </data>
+  <data name="Download_Status_Retry" xml:space="preserve">
+    <value>Retry ({0}/{1})</value>
+  </data>
+  <data name="Download_Status_NoProgress" xml:space="preserve">
+    <value>No progress detected. Restarting...</value>
+  </data>
+  <data name="Download_Status_Stalled" xml:space="preserve">
+    <value>Error: Download stalled and exhausted retries.</value>
+  </data>
+  <data name="Download_Status_FailedRetries" xml:space="preserve">
+    <value>Error: Download failed after retries.</value>
+  </data>
+  <data name="Download_Status_Canceled" xml:space="preserve">
+    <value>Download canceled.</value>
+  </data>
+  <data name="Download_Status_Completed" xml:space="preserve">
+    <value>Download completed.</value>
+  </data>
+  <data name="Download_Status_MissingPackage" xml:space="preserve">
+    <value>Install failed: main package missing.</value>
+  </data>
+  <data name="Install_Error_ConflictingVersion" xml:space="preserve">
+    <value>A newer or the same version is already installed.</value>
+  </data>
+  <data name="Install_Error_DeploymentInProgress" xml:space="preserve">
+    <value>Another installation is in progress. Wait for it to finish and try again.</value>
+  </data>
+  <data name="Install_Error_InvalidPackage" xml:space="preserve">
+    <value>Invalid or unsupported package. Ensure the package and dependencies are supported for your system.</value>
+  </data>
+  <data name="Install_Error_PackageNotFound" xml:space="preserve">
+    <value>Package not found. Check the selected/downloaded file path.</value>
+  </data>
+  <data name="Install_Error_DeploymentFailure" xml:space="preserve">
+    <value>Windows deployment failed. {0}</value>
+  </data>
+  <data name="Install_Error_AdminRequired" xml:space="preserve">
+    <value>This package includes a packaged service and must be installed with administrator privileges. Relaunch the app as administrator and try again.</value>
+  </data>
+  <data name="Install_Error_GenericDeployment" xml:space="preserve">
+    <value>Windows deployment error (0x{0:X8}). {1}</value>
+  </data>
+  <data name="Install_Error_PackageCorrupt" xml:space="preserve">
+    <value>The package file is corrupt or incomplete. Try re-downloading it.</value>
+  </data>
+  <data name="Install_Error_MissingDependency" xml:space="preserve">
+    <value>A required component or dependency is missing. Try installing the app from the Microsoft Store instead.</value>
+  </data>
+  <data name="Install_Error_InvalidManifest" xml:space="preserve">
+    <value>The package manifest (AppxManifest.xml) is invalid or malformed.</value>
+  </data>
+  <data name="Install_Error_UntrustedRoot" xml:space="preserve">
+    <value>The package signature root certificate is not trusted by this system.</value>
+  </data>
+  <data name="Install_Error_SignatureInvalid" xml:space="preserve">
+    <value>The package signature is invalid or untrusted.</value>
+  </data>
+  <data name="Install_Error_SignatureVerificationHint" xml:space="preserve">
+    <value>Signature verification failed. Try enabling the "Remove signature verification" option and try again.</value>
+  </data>
+  <data name="Install_Error_NotSigned" xml:space="preserve">
+    <value>The package is not digitally signed.</value>
+  </data>
+  <data name="Install_Error_NotSupported" xml:space="preserve">
+    <value>This operation is not supported on your system.</value>
+  </data>
+  <data name="Install_Error_AccessDenied" xml:space="preserve">
+    <value>Failed: Access denied. Try running as administrator or ensure sideloading policy allows app packages. {0}</value>
+  </data>
+  <data name="Install_Error_Generic" xml:space="preserve">
+    <value>Failed: {0}</value>
+  </data>
+  <data name="Install_Btn_ForceInstall" xml:space="preserve">
+    <value>Force install</value>
+  </data>
+  <data name="Install_Btn_RunAsAdmin" xml:space="preserve">
+    <value>Run as administrator</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DownloadsPage_Header.Text" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="DownloadsPage_OpenFolder.Content" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="DownloadsPage_Delete.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DownloadsPage_CancelBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Cancel download</value>
+  </data>
+  <data name="Download_Status_Fetching" xml:space="preserve">
+    <value>Fetching download URLs</value>
+  </data>
+  <data name="Download_Status_Downloading" xml:space="preserve">
+    <value>Downloading</value>
+  </data>
+  <data name="Download_Status_Installing" xml:space="preserve">
+    <value>Installing</value>
+  </data>
+  <data name="Download_Status_Cancelling" xml:space="preserve">
+    <value>Cancelling</value>
+  </data>
+  <data name="InstallationsPage_Header.Text" xml:space="preserve">
+    <value>Install package</value>
+  </data>
+  <data name="InstallationsPage_Installing.Text" xml:space="preserve">
+    <value>Installing...</value>
+  </data>
+  <data name="InstallationsPage_FileText.PlaceholderText" xml:space="preserve">
+    <value>No file selected</value>
+  </data>
+  <data name="InstallationsPage_InstallBtn.Content" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="InstallationsPage_InstallLabel" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="InstallationsPage_DropZone.Text" xml:space="preserve">
+    <value>Select a package or drag it here</value>
+  </data>
+  <data name="InstallationsPage_FilePicker_Title" xml:space="preserve">
+    <value>Select an app package</value>
+  </data>
+  <data name="InstallationsPage_DragCaption" xml:space="preserve">
+    <value>Drop to select package</value>
+  </data>
+  <data name="Install_Status_Installing" xml:space="preserve">
+    <value>Installing</value>
+  </data>
+  <data name="Install_Dialog_Title" xml:space="preserve">
+    <value>Installation failed</value>
+  </data>
+  <data name="InstallationsPage_FilePicker_Error" xml:space="preserve">
+    <value>File picker error</value>
+  </data>
+  <data name="InstallationsPage_Filter_AppPackages" xml:space="preserve">
+    <value>App packages (*.msix;*.appx;*.msixbundle;*.appxbundle)</value>
+  </data>
+  <data name="InstallationsPage_Filter_AllFiles" xml:space="preserve">
+    <value>All files (*.*)</value>
+  </data>
+  <data name="UpdatesPage_Header.Text" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="UpdatesPage_Stop.Text" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="UpdatesPage_SelectAll.Content" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="UpdatesPage_NoUpdates.Text" xml:space="preserve">
+    <value>No new updates</value>
+  </data>
+  <data name="UpdatesPage_Completed.Text" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="UpdatesPage_VersionSeparator.Text" xml:space="preserve">
+    <value>→</value>
+  </data>
+  <data name="UpdatesPage_CancelBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Cancel update</value>
+  </data>
+  <data name="Updates_ButtonCheck" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Updates_ButtonChecking" xml:space="preserve">
+    <value>Checking...</value>
+  </data>
+  <data name="Updates_ButtonUpdate" xml:space="preserve">
+    <value>Update selected ({0})</value>
+  </data>
+  <data name="Updates_CheckingBase" xml:space="preserve">
+    <value>Checking</value>
+  </data>
+  <data name="Updates_CheckingProgress" xml:space="preserve">
+    <value>Checking ({0}/{1})</value>
+  </data>
+  <data name="Search_Filter_AllDepartments" xml:space="preserve">
+    <value>All departments</value>
+  </data>
+  <data name="Search_Filter_Fonts" xml:space="preserve">
+    <value>Fonts</value>
+  </data>
+  <data name="Search_Filter_Themes" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="Search_Filter_AllTypes" xml:space="preserve">
+    <value>All Types</value>
+  </data>
+  <data name="Search_Filter_Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Search_Filter_Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="BundlesPage_Loading.Text" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="BundlesPage_Error.Text" xml:space="preserve">
+    <value>An Unexpected Error Occured!</value>
+  </data>
+  <data name="BundlesPage_InBundle.Text" xml:space="preserve">
+    <value>In this bundle</value>
+  </data>
+  <data name="AppPage_StopBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="AppPage_MoreOptionsBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="AppPage_ShareBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="AppPage_Share_CopyLink.Text" xml:space="preserve">
+    <value>Copy link</value>
+  </data>
+  <data name="AppPage_Share_CopyProductId.Text" xml:space="preserve">
+    <value>Copy product ID</value>
+  </data>
+  <data name="AppPage_Share_CopyPackageFamilyName.Text" xml:space="preserve">
+    <value>Copy PFN</value>
+  </data>
+  <data name="AppPage_LightboxClose.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="AppPage_LightboxPrev.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="AppPage_LightboxNext.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="AppPage_ScreenshotsPrev.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Previous screenshot</value>
+  </data>
+  <data name="AppPage_ScreenshotsNext.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Next screenshot</value>
+  </data>
+  <data name="AppPage_LightboxCounter_Format" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="DownloadsPage_MoreOptionsBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="AppPage_Btn_Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="AppPage_Btn_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="AppPage_Btn_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="AppPage_Btn_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="AppPage_Btn_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="InstallationsPage_ClearBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Settings_LicenseDialogTitle.Text" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="Settings_LicenseDialogClose.Content" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Sideloading_DisabledTitle" xml:space="preserve">
+    <value>Sideloading is disabled</value>
+  </data>
+  <data name="Sideloading_DisabledMessage" xml:space="preserve">
+    <value>Sideloading is currently disabled on this device. You won't be able to install app packages until it's enabled.
+
+You can enable it by turning on Developer Mode in Windows Settings.</value>
+  </data>
+  <data name="Sideloading_EnableButton" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="Sideloading_CancelButton" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="InstallationsPage_MoreOptionsBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Advanced options</value>
+  </data>
+  <data name="InstallationsPage_AdvancedInstall.Text" xml:space="preserve">
+    <value>Unpackaged Mode</value>
+  </data>
+  <data name="InstallationsPage_CustomFolder.PlaceholderText" xml:space="preserve">
+    <value>Choose install folder</value>
+  </data>
+  <data name="InstallationsPage_BrowseFolderBtn.Content" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="InstallationsPage_RemoveSignature.Content" xml:space="preserve">
+    <value>Remove signature verification</value>
+  </data>
+  <data name="InstallationsPage_BypassRegistration.Content" xml:space="preserve">
+    <value>Bypass package registration</value>
+  </data>
+  <data name="InstallationsPage_CreateStartMenuShortcut.Content" xml:space="preserve">
+    <value>Create Start Menu shortcut</value>
+  </data>
+  <data name="InstallationsPage_CreateDesktopShortcut.Content" xml:space="preserve">
+    <value>Create Desktop shortcut</value>
+  </data>
+  <data name="InstallationsPage_SelectDependenciesBtn.Content" xml:space="preserve">
+    <value>Select dependencies</value>
+  </data>
+  <data name="InstallationsPage_FolderPicker_Title" xml:space="preserve">
+    <value>Choose the install location</value>
+  </data>
+  <data name="InstallationsPage_DependencyPicker_Title" xml:space="preserve">
+    <value>Select dependency packages</value>
+  </data>
+  <data name="InstallationsPage_Dependencies_Count" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="Install_Error_NoFolderSelected" xml:space="preserve">
+    <value>Choose an install folder before installing.</value>
+  </data>
+  <data name="Install_Error_FolderExists" xml:space="preserve">
+    <value>A folder named "{0}" already exists in the chosen location. Choose another location or remove the existing folder.</value>
+  </data>
+  <data name="Install_Error_NoInstallableArch" xml:space="preserve">
+    <value>This bundle has no package compatible with your selected architecture.</value>
+  </data>
+  <data name="Install_Error_ManifestMissing" xml:space="preserve">
+    <value>Could not find AppxManifest.xml in the package.</value>
+  </data>
+  <data name="Install_Error_ExecutableNotFound" xml:space="preserve">
+    <value>Unable to find executable. This app might not be able to run unregistered.</value>
+  </data>
+  <data name="DeveloperMode_DisabledTitle" xml:space="preserve">
+    <value>Developer Mode is required</value>
+  </data>
+  <data name="DeveloperMode_DisabledMessage" xml:space="preserve">
+    <value>Custom (loose) install registers an app from unpackaged files, which requires Developer Mode.
+
+You can enable it by turning on Developer Mode in Windows Settings.</value>
+  </data>
+  <data name="DeveloperMode_EnableButton" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="DeveloperMode_CancelButton" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="InstallationsPage_ClearFolderBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear install location</value>
+  </data>
+  <data name="InstallationsPage_ClearDepsBtn.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear selected dependencies</value>
+  </data>
+  <data name="Updates_FailedBanner_Title.Text" xml:space="preserve">
+    <value>Some updates failed</value>
+  </data>
+  <data name="Install_Error_AppInUse" xml:space="preserve">
+    <value>The App couldn't be installed because it's resources are currently being used. Close them and try again.</value>
+  </data>
+  <data name="Install_Error_AppInUse_Processes" xml:space="preserve">
+    <value>The following apps need to be closed before the app can be installed:</value>
+  </data>
+  <data name="Install_Btn_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Install_Btn_DeferredInstall" xml:space="preserve">
+    <value>Deferred Install</value>
+  </data>
+  <data name="Install_Error_DeferredInstallDescription" xml:space="preserve">
+    <value>Deferred Install will prepare the app now, and it will be installed automatically when its resources are released or the system is restarted.</value>
+  </data>
+  <data name="Install_Error_DependencyProvidedButNotUsed" xml:space="preserve">
+    <value>One or more dependencies provided were not required by the main package. You can try installing only the main package.</value>
+  </data>
+  <data name="Install_Btn_InstallDependenciesSeparately" xml:space="preserve">
+    <value>Install dependencies separately</value>
+  </data>
+  <data name="AppPage_InstallDependenciesSeparately.Text" xml:space="preserve">
+    <value>Separate Install</value>
+  </data>
+  <data name="InstallationsPage_InstallDependenciesSeparately.Content" xml:space="preserve">
+    <value>Install dependencies separately</value>
+  </data>
+</root>

@@ -1,0 +1,21 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="arm64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/release.yaml" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="LollozzOSStore.Updater/LollozzOSStore.Updater.csproj" />
+  <Project Path="LollozzOSStore/LollozzOSStore.csproj">
+    <Platform Solution="*|Any CPU" Project="x64" />
+    <Platform Solution="*|arm64" Project="arm64" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+    <Deploy />
+  </Project>
+  <Project Path="StoreListings/StoreListings.Library/StoreListings.Library.csproj" />
+</Solution>

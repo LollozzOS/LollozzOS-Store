@@ -1,0 +1,12 @@
+LollozzOS Store e' un'opera derivata da software open source distribuito con
+licenza Apache 2.0 (vedi LICENSE / Licenze\LICENSE-Apache-2.0.txt). La libreria
+StoreListings inclusa e' distribuita con licenza MIT (Licenze\LICENSE-MIT-StoreListings.txt).
+
+Modifiche apportate da LollozzOS rispetto all'originale:
+- nome del programma, degli eseguibili, delle cartelle dati e dei registri;
+- icona;
+- traduzione italiana dell'interfaccia (Strings\it-IT) e lingua/mercato predefiniti Italia;
+- tema scuro predefinito e colore d'accento viola;
+- indirizzo degli aggiornamenti automatici (repository LollozzOS/LollozzOS-Store);
+- link nella pagina Impostazioni;
+- procedura di compilazione (solo x64, senza firma).

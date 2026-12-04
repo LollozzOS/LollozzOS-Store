@@ -1,0 +1,37 @@
+﻿<Application
+  x:Class="LollozzOSStore.App"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:helper="using:LollozzOSStore.Helpers"
+>
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+        <ResourceDictionary Source="/Styles/FontSizes.xaml" />
+        <ResourceDictionary Source="/Styles/Thickness.xaml" />
+        <ResourceDictionary Source="/Styles/TextBlock.xaml" />
+        <ResourceDictionary Source="/Styles/MenuFlyoutItemStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!-- (LollozzOS) accento viola del tema LollozzOS -->
+      <Color x:Key="SystemAccentColor">#FF965AFF</Color>
+      <Color x:Key="SystemAccentColorLight1">#FFA874FF</Color>
+      <Color x:Key="SystemAccentColorLight2">#FFBB92FF</Color>
+      <Color x:Key="SystemAccentColorLight3">#FFD2B6FF</Color>
+      <Color x:Key="SystemAccentColorDark1">#FF7E42F0</Color>
+      <Color x:Key="SystemAccentColorDark2">#FF6629D6</Color>
+      <Color x:Key="SystemAccentColorDark3">#FF4E18AE</Color>
+      <helper:HideElementConverter x:Key="HideElementConverter" />
+      <helper:OneDecimalPlaceConverter x:Key="OneDecimalPlaceConverter" />
+      <helper:ProgressToPercentTextConverter x:Key="ProgressToPercentTextConverter" />
+      <helper:DownloadStatusToVisibilityConverter x:Key="DownloadStatusToVisibilityConverter" />
+      <helper:DownloadingOnlyStatusToVisibilityConverter x:Key="DownloadingOnlyStatusToVisibilityConverter" />
+      <helper:DownloadDetailsStatusToVisibilityConverter x:Key="DownloadDetailsStatusToVisibilityConverter" />
+      <helper:CompletedStatusToVisibilityConverter x:Key="CompletedStatusToVisibilityConverter" />
+      <helper:NotDownloadingStatusToVisibilityConverter x:Key="NotDownloadingStatusToVisibilityConverter" />
+      <helper:InstallingStatusToVisibilityConverter x:Key="InstallingStatusToVisibilityConverter" />
+      <helper:DownloadStatusToTextConverter x:Key="DownloadStatusToTextConverter" />
+      <helper:DownloadStatusToIndeterminateConverter x:Key="DownloadStatusToIndeterminateConverter" />
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

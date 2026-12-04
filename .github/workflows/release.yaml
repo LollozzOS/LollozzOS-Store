@@ -1,0 +1,157 @@
+name: Compila e pubblica LollozzOS Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.2.3.4, v1.2.3.4, 1.0.0.1-beta, v2.0.0.0-rc1)"
+        required: true
+        default: "1.0.0.0"
+        type: string
+
+jobs:
+  prepare:
+    name: Prepare Release Version
+    runs-on: ubuntu-latest
+    outputs:
+      release_version: ${{ steps.version.outputs.release_version }}
+      numeric_version: ${{ steps.version.outputs.numeric_version }}
+      release_tag: ${{ steps.version.outputs.release_tag }}
+
+    steps:
+      - name: Normalize and Validate Version
+        id: version
+        shell: pwsh
+        env:
+          VERSION_INPUT: ${{ github.event.inputs.version }}
+        run: |
+          $raw = "$env:VERSION_INPUT".Trim()
+          if ([string]::IsNullOrWhiteSpace($raw)) {
+            throw "Version input cannot be empty."
+          }
+
+          # Strip optional 'v' prefix
+          $normalized = if ($raw.StartsWith('v', [System.StringComparison]::OrdinalIgnoreCase)) {
+            $raw.Substring(1)
+          } else {
+            $raw
+          }
+
+          # Split into numeric part and optional pre-release suffix (e.g. "1.0.0.1-beta" -> "1.0.0.1" + "-beta")
+          if ($normalized -match '^([\d\.]+)(-[A-Za-z0-9\.\-]+)?$') {
+            $numericPart = $Matches[1]
+            # $Matches[2] is the suffix including the dash, or $null
+          } else {
+            throw "Invalid version '$raw'. Expected format: Major.Minor.Build.Revision[-suffix] (e.g. 1.0.0.1, 1.0.0.1-beta, 1.0.0.1-rc1)."
+          }
+
+          $parsed = $null
+          if (-not [System.Version]::TryParse($numericPart, [ref]$parsed)) {
+            throw "Invalid numeric version '$numericPart' from input '$raw'. The numeric portion must be a valid version like 1.2.3.4."
+          }
+
+          # release_version = full version with suffix (e.g. "1.0.0.1-beta")
+          # numeric_version = just the numeric part (e.g. "1.0.0.1") for AssemblyVersion/FileVersion
+          "release_version=$normalized" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "numeric_version=$numericPart" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "release_tag=v$normalized" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+  build:
+    name: Compila x64
+    needs: prepare
+    runs-on: windows-latest
+    env:
+      RELEASE_VERSION: ${{ needs.prepare.outputs.release_version }}
+      NUMERIC_VERSION: ${{ needs.prepare.outputs.numeric_version }}
+      RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+      ARCH: x64
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Setup MSVC (NativeAOT)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: amd64
+
+      - name: Cache NuGet
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/packages.lock.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Publish (NativeAOT, self-contained)
+        shell: pwsh
+        run: >
+          dotnet publish LollozzOSStore/LollozzOSStore.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:WindowsAppSDKSelfContained=true
+          -p:IlcUseEnvironmentalTools=true
+          -o ./publish_output_full
+          -p:Version=$env:NUMERIC_VERSION
+          -p:AssemblyVersion=$env:NUMERIC_VERSION
+          -p:FileVersion=$env:NUMERIC_VERSION
+          -p:InformationalVersion=$env:RELEASE_TAG
+
+      - name: Verifica updater
+        shell: pwsh
+        run: |
+          $dir = './publish_output_full'
+          if (-not (Test-Path (Join-Path $dir 'LollozzOS Store Updater.exe'))) { throw "LollozzOS Store Updater.exe manca." }
+          if (-not (Test-Path (Join-Path $dir 'LollozzOSStore.exe'))) { throw "LollozzOSStore.exe manca." }
+
+      - name: Licenze nella cartella dell'app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path ./publish_output_full/Licenze -Force | Out-Null
+          Copy-Item LICENSE ./publish_output_full/Licenze/LICENSE-Apache-2.0.txt
+          Copy-Item StoreListings/LICENSE.txt ./publish_output_full/Licenze/LICENSE-MIT-StoreListings.txt
+          Copy-Item MODIFICHE.txt ./publish_output_full/Licenze/MODIFICHE.txt
+
+      - name: Zip
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path ./publish_output_full -Include *.pdb -Recurse -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+          Compress-Archive -Path ./publish_output_full/* -DestinationPath "LollozzOS-Store-$($env:RELEASE_TAG)-win-x64-self-contained.zip"
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: LollozzOS-Store-x64
+          path: LollozzOS-Store-${{ needs.prepare.outputs.release_tag }}-win-x64-self-contained.zip
+
+  release:
+    name: Pubblica release
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download
+        uses: actions/download-artifact@v8
+        with:
+          path: ./artifacts
+          merge-multiple: true
+
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ needs.prepare.outputs.release_tag }}
+          name: LollozzOS Store ${{ needs.prepare.outputs.release_tag }}
+          draft: false
+          make_latest: true
+          prerelease: ${{ needs.prepare.outputs.release_version != needs.prepare.outputs.numeric_version }}
+          body: |
+            LollozzOS Store ${{ needs.prepare.outputs.release_tag }} per Windows x64 (self-contained: non serve installare runtime).
+            Estrai lo zip e avvia LollozzOSStore.exe.
+          files: |
+            ./artifacts/*-self-contained.zip
